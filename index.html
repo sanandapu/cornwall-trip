@@ -1,9 +1,1522 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-theme="dark">
 <head>
-    <title>Cornwall Trip</title>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Cornwall Bank Holiday 2025 · 10 People · 3 Nights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ══ TOKENS ═══════════════════════════════════════════════════ */
+:root {
+  --bg:      #0e1117;
+  --bg2:     #161b25;
+  --bg3:     #1d2535;
+  --surface: #222d3e;
+  --border:  rgba(255,255,255,0.07);
+  --text:    #eef0ec;
+  --muted:   rgba(238,240,236,0.52);
+  --ocean:   #4da3c7;
+  --ocean2:  #2a7fa3;
+  --sand:    #e8c97e;
+  --cliff:   #c0705a;
+  --grass:   #6dab7a;
+  --glow-o:  rgba(77,163,199,0.15);
+  --glow-s:  rgba(232,201,126,0.12);
+  --serif:   'Playfair Display', Georgia, serif;
+  --sans:    'Inter', system-ui, sans-serif;
+  --ease:    cubic-bezier(.22,1,.36,1);
+}
+[data-theme="light"] {
+  --bg:      #f5f3ee;
+  --bg2:     #ffffff;
+  --bg3:     #eceae4;
+  --surface: #ffffff;
+  --border:  rgba(0,0,0,0.08);
+  --text:    #1a1a1a;
+  --muted:   rgba(26,26,26,0.52);
+  --ocean:   #1a6fa0;
+  --ocean2:  #124f75;
+  --sand:    #a07820;
+  --cliff:   #b05540;
+  --grass:   #3d8a4a;
+  --glow-o:  rgba(26,111,160,0.08);
+  --glow-s:  rgba(160,120,32,0.08);
+}
+
+/* ══ RESET ════════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  line-height:1.65;
+  transition:background .4s var(--ease),color .4s var(--ease);
+}
+ul{list-style:none}
+a{color:inherit;text-decoration:none}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--ocean);border-radius:2px}
+
+/* ══ TICKER ═══════════════════════════════════════════════════ */
+.ticker-wrap{
+  background:linear-gradient(90deg,#1a3a52,#0e2233,#1a3a52);
+  background-size:200%;
+  animation:tickerBg 6s ease-in-out infinite;
+  overflow:hidden;white-space:nowrap;
+  position:sticky;top:0;z-index:1000;
+  padding:.42rem 0;
+  border-bottom:1px solid var(--border);
+}
+[data-theme="light"] .ticker-wrap{background:linear-gradient(90deg,#1a3a52,#124f75,#1a3a52);}
+@keyframes tickerBg{0%,100%{background-position:0%}50%{background-position:100%}}
+.ticker-inner{
+  display:inline-block;
+  animation:scroll 60s linear infinite;
+  padding-left:100%;
+}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{
+  display:inline-block;
+  font-size:.76rem;font-weight:500;
+  letter-spacing:.06em;color:#fff;
+  padding:0 2.5rem;
+}
+.ticker-item::before{content:'⛺';margin-right:.5rem;opacity:.8}
+
+/* ══ NAV ══════════════════════════════════════════════════════ */
+nav{
+  position:sticky;top:30px;z-index:900;
+  padding:.9rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  animation:navIn .7s var(--ease) .1s both;
+}
+@keyframes navIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+.nav-blur{
+  position:absolute;inset:0;
+  background:rgba(14,17,23,.78);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+  border-radius:0 0 14px 14px;
+  transition:background .4s;
+}
+[data-theme="light"] .nav-blur{background:rgba(245,243,238,.84);}
+.nav-logo{
+  position:relative;z-index:1;
+  font-family:var(--serif);
+  font-size:1.3rem;font-weight:700;
+  color:var(--ocean);
+  letter-spacing:-.02em;
+}
+.nav-links{
+  position:relative;z-index:1;
+  display:flex;gap:1.8rem;
+  font-size:.85rem;font-weight:500;color:var(--muted);
+}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:var(--ocean)}
+.nav-right{
+  position:relative;z-index:1;
+  display:flex;align-items:center;gap:.8rem;
+}
+.toggle{
+  width:50px;height:26px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:100px;
+  position:relative;cursor:pointer;
+  transition:background .3s;
+}
+.toggle-thumb{
+  position:absolute;top:3px;left:3px;
+  width:20px;height:20px;border-radius:50%;
+  background:var(--ocean);
+  transition:transform .35s cubic-bezier(0.34,1.56,0.64,1);
+  display:grid;place-items:center;font-size:.7rem;
+}
+[data-theme="light"] .toggle-thumb{transform:translateX(24px)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1}
+.burger span{width:22px;height:2px;background:var(--text);border-radius:2px;transition:.3s var(--ease)}
+
+/* ══ MOBILE DRAWER ════════════════════════════════════════════ */
+.drawer{
+  display:none;flex-direction:column;
+  position:fixed;inset:0;z-index:800;
+  background:var(--bg);
+  padding:5rem 2rem 2rem;gap:2rem;
+  font-family:var(--serif);font-size:2rem;font-weight:400;
+  animation:drawerIn .4s var(--ease);
+}
+@keyframes drawerIn{from{opacity:0;transform:translateX(100%)}to{opacity:1;transform:translateX(0)}}
+.drawer.open{display:flex}
+.drawer a{color:var(--text);transition:color .2s}
+.drawer a:hover{color:var(--ocean)}
+
+/* ══ HERO ═════════════════════════════════════════════════════ */
+.hero{
+  min-height:100svh;
+  display:flex;align-items:center;
+  padding:8rem 2rem 5rem;
+  position:relative;overflow:hidden;
+}
+/* Animated ocean waves */
+.waves-bg{
+  position:absolute;inset:0;pointer-events:none;
+  overflow:hidden;
+}
+.wave-layer{
+  position:absolute;
+  bottom:0;left:-10%;
+  width:120%;height:220px;
+  border-radius:50% 50% 0 0 / 30px 30px 0 0;
+  opacity:.06;
+  animation:waveRise 8s ease-in-out infinite;
+}
+.wave-layer:nth-child(1){
+  background:var(--ocean);
+  animation-duration:9s;
+  bottom:-20px;
+}
+.wave-layer:nth-child(2){
+  background:var(--ocean);
+  opacity:.04;
+  height:180px;
+  animation-duration:7s;animation-delay:-3s;
+  bottom:-30px;
+}
+.wave-layer:nth-child(3){
+  background:var(--sand);
+  opacity:.03;
+  height:120px;
+  animation-duration:11s;animation-delay:-6s;
+  bottom:-40px;
+}
+@keyframes waveRise{
+  0%,100%{transform:translateX(0) scaleY(1)}
+  50%{transform:translateX(-3%) scaleY(1.08)}
+}
+/* Floating orbs */
+.orb{
+  position:absolute;border-radius:50%;
+  filter:blur(90px);pointer-events:none;
+  animation:drift 12s ease-in-out infinite;
+}
+.orb1{width:500px;height:500px;background:radial-gradient(circle,rgba(77,163,199,.18) 0%,transparent 70%);top:-100px;right:-100px;animation-duration:14s}
+.orb2{width:350px;height:350px;background:radial-gradient(circle,rgba(232,201,126,.1) 0%,transparent 70%);bottom:10%;left:-80px;animation-duration:10s;animation-delay:-5s}
+@keyframes drift{
+  0%,100%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(20px,-25px) scale(1.05)}
+  66%{transform:translate(-15px,20px) scale(.96)}
+}
+.hero-content{
+  max-width:1200px;width:100%;margin:0 auto;
+  display:grid;grid-template-columns:1fr .85fr;gap:5rem;align-items:center;
+  position:relative;z-index:1;
+}
+.hero-eyebrow{
+  font-size:.72rem;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ocean);margin-bottom:1.1rem;
+  display:flex;align-items:center;gap:.7rem;
+  animation:fadeUp .7s var(--ease) .2s both;
+}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--ocean)}
+.hero-h1{
+  font-family:var(--serif);
+  font-size:clamp(2.8rem,7vw,5.2rem);
+  font-weight:900;
+  line-height:1.05;letter-spacing:-.025em;
+  animation:fadeUp .7s var(--ease) .3s both;
+}
+.hero-h1 .accent{color:var(--ocean)}
+.hero-h1 .accent2{color:var(--sand)}
+.hero-sub{
+  margin-top:1.4rem;
+  color:var(--muted);font-size:1.05rem;line-height:1.8;
+  max-width:460px;
+  animation:fadeUp .7s var(--ease) .4s both;
+}
+.hero-pills{
+  display:flex;flex-wrap:wrap;gap:.6rem;
+  margin-top:1.8rem;
+  animation:fadeUp .7s var(--ease) .5s both;
+}
+.pill{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.45rem 1rem;border-radius:100px;
+  font-size:.8rem;font-weight:500;
+  background:var(--bg3);border:1px solid var(--border);
+  color:var(--muted);
+}
+.pill.ocean{border-color:var(--ocean);color:var(--ocean);background:var(--glow-o)}
+.pill.sand{border-color:var(--sand);color:var(--sand);background:var(--glow-s)}
+.hero-btns{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  margin-top:2.2rem;
+  animation:fadeUp .7s var(--ease) .6s both;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.85rem 2rem;border-radius:100px;
+  font-size:.88rem;font-weight:600;font-family:var(--sans);
+  cursor:pointer;border:none;transition:transform .25s var(--ease),box-shadow .25s,background .2s;
+}
+.btn:hover{transform:translateY(-3px)}
+.btn-primary{background:var(--ocean);color:#fff;box-shadow:0 4px 20px rgba(77,163,199,.3)}
+.btn-primary:hover{background:var(--ocean2);box-shadow:0 8px 30px rgba(77,163,199,.45)}
+.btn-ghost{background:transparent;color:var(--text);border:1.5px solid var(--border)}
+.btn-ghost:hover{border-color:var(--ocean);color:var(--ocean)}
+
+/* Hero info card stack */
+.hero-right{animation:fadeUp .7s var(--ease) .35s both}
+.info-stack{display:flex;flex-direction:column;gap:1rem}
+.info-card{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:16px;padding:1.5rem 1.6rem;
+  position:relative;overflow:hidden;
+  transition:border-color .3s,box-shadow .3s;
+}
+.info-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--ocean),var(--sand));
+}
+.info-card-label{
+  font-size:.68rem;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ocean);margin-bottom:.6rem;
+}
+.info-card-value{
+  font-family:var(--serif);
+  font-size:1.1rem;font-weight:700;
+  line-height:1.4;
+}
+.info-card-sub{font-size:.82rem;color:var(--muted);margin-top:.3rem}
+.route-row{
+  display:flex;align-items:center;gap:.5rem;
+  font-size:.85rem;color:var(--muted);
+  flex-wrap:wrap;
+}
+.route-arrow{color:var(--ocean);font-weight:700}
+.big-stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.bstat{
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:12px;padding:1rem;text-align:center;
+}
+.bstat-num{
+  font-family:var(--serif);
+  font-size:1.8rem;font-weight:700;color:var(--ocean);
+}
+.bstat-lbl{font-size:.72rem;color:var(--muted);margin-top:.2rem}
+
+/* ══ KEYFRAMES ════════════════════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.on{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+
+/* ══ SECTION SHELL ════════════════════════════════════════════ */
+.section{max-width:1200px;margin:0 auto;padding:6rem 2rem}
+.s-eye{font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ocean);margin-bottom:.7rem}
+.s-title{font-family:var(--serif);font-size:clamp(2rem,5vw,3.2rem);font-weight:900;line-height:1.1;letter-spacing:-.02em}
+.s-title em{font-style:italic;color:var(--ocean)}
+.s-title .sand{color:var(--sand)}
+.s-desc{color:var(--muted);font-size:1rem;max-width:520px;margin-top:.9rem;line-height:1.75}
+.s-head{margin-bottom:3rem}
+hr.rule{border:none;border-top:1px solid var(--border);margin:0}
+
+/* ══ ITINERARY DAYS ════════════════════════════════════════════ */
+.day-block{margin-bottom:3rem}
+.day-header{
+  display:flex;align-items:flex-start;gap:1.5rem;
+  margin-bottom:1.5rem;
+}
+.day-tag{
+  flex-shrink:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:70px;height:70px;border-radius:50%;
+  border:2px solid var(--ocean);
+  background:var(--glow-o);
+  font-family:var(--serif);
+}
+.day-tag-day{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ocean)}
+.day-tag-name{font-size:.95rem;font-weight:700;color:var(--text)}
+.day-title-wrap{}
+.day-date-pill{
+  display:inline-block;
+  padding:.25rem .8rem;border-radius:100px;
+  font-size:.72rem;font-weight:600;
+  background:var(--bg3);border:1px solid var(--border);
+  color:var(--muted);margin-bottom:.5rem;
+}
+.day-h3{font-family:var(--serif);font-size:1.6rem;font-weight:700}
+.day-vibe{font-size:.88rem;color:var(--sand);font-style:italic;margin-top:.2rem}
+.day-timeline{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+  margin-top:.5rem;
+}
+.timeline-row{
+  display:grid;grid-template-columns:90px 1fr;
+  border-bottom:1px solid var(--border);
+  transition:background .2s;
+}
+.timeline-row:last-child{border-bottom:none}
+.timeline-row:hover{background:var(--bg3)}
+.t-time{
+  padding:1.1rem 1.2rem;
+  font-size:.78rem;font-weight:600;
+  color:var(--ocean);letter-spacing:.04em;
+  border-right:1px solid var(--border);
+  display:flex;align-items:center;
+  font-variant-numeric:tabular-nums;
+}
+.t-content{padding:1.1rem 1.4rem}
+.t-label{font-weight:600;font-size:.92rem;margin-bottom:.25rem}
+.t-desc{font-size:.85rem;color:var(--muted);line-height:1.6}
+.t-tag{
+  display:inline-block;margin-top:.4rem;
+  padding:.2rem .65rem;border-radius:100px;
+  font-size:.7rem;font-weight:600;
+}
+.tag-ocean{background:var(--glow-o);color:var(--ocean);border:1px solid rgba(77,163,199,.3)}
+.tag-sand{background:var(--glow-s);color:var(--sand);border:1px solid rgba(232,201,126,.3)}
+.tag-grass{background:rgba(109,171,122,.1);color:var(--grass);border:1px solid rgba(109,171,122,.25)}
+.tag-cliff{background:rgba(192,112,90,.1);color:var(--cliff);border:1px solid rgba(192,112,90,.25)}
+
+/* ══ PLACES GRID ══════════════════════════════════════════════ */
+.places-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:1.4rem;
+}
+.place-card{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:1.8rem;
+  transition:border-color .3s,transform .35s var(--ease),box-shadow .35s;
+  position:relative;overflow:hidden;
+}
+.place-card:hover{
+  border-color:var(--ocean);
+  transform:translateY(-6px);
+  box-shadow:0 18px 40px var(--glow-o);
+}
+.place-card::after{
+  content:'';position:absolute;inset:0;border-radius:18px;
+  background:linear-gradient(135deg,var(--glow-o),transparent 60%);
+  opacity:0;transition:opacity .35s;pointer-events:none;
+}
+.place-card:hover::after{opacity:1}
+.place-num{
+  font-family:var(--serif);
+  font-size:2.8rem;font-weight:900;
+  color:var(--border);
+  position:absolute;top:.8rem;right:1.2rem;
+  line-height:1;
+  transition:color .3s;
+}
+.place-card:hover .place-num{color:rgba(77,163,199,.2)}
+.place-icon{font-size:1.8rem;margin-bottom:.9rem}
+.place-name{font-family:var(--serif);font-size:1.25rem;font-weight:700;margin-bottom:.4rem}
+.place-type{display:inline-block;margin-bottom:.7rem}
+.place-desc{font-size:.87rem;color:var(--muted);line-height:1.65}
+.place-tip{
+  margin-top:1rem;padding:.8rem 1rem;
+  background:var(--bg3);border-radius:10px;
+  font-size:.8rem;color:var(--muted);
+  border-left:2px solid var(--ocean);
+}
+.place-tip strong{color:var(--ocean)}
+
+/* ══ GEAR / BUDGET ════════════════════════════════════════════ */
+.budget-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.budget-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:18px;padding:1.8rem;
+  transition:border-color .3s,transform .3s var(--ease);
+}
+.budget-card:hover{border-color:var(--ocean);transform:translateY(-4px)}
+.budget-icon{font-size:1.6rem;margin-bottom:.8rem}
+.budget-title{font-size:1rem;font-weight:600;margin-bottom:.3rem}
+.budget-range{
+  font-family:var(--serif);font-size:1.5rem;font-weight:700;
+  color:var(--ocean);margin-bottom:.8rem;
+}
+.budget-items{display:flex;flex-direction:column;gap:.4rem}
+.budget-items li{
+  font-size:.85rem;color:var(--muted);
+  padding-left:1.2rem;position:relative;
+}
+.budget-items li::before{content:'·';position:absolute;left:.2rem;color:var(--ocean);font-size:1rem}
+.budget-where{
+  margin-top:.9rem;padding:.7rem .9rem;
+  border-radius:8px;background:var(--bg3);
+  font-size:.78rem;color:var(--muted);
+  border-left:2px solid var(--sand);
+}
+.budget-where strong{color:var(--sand)}
+.budget-total{
+  background:linear-gradient(135deg,var(--bg3),var(--surface));
+  border:1px solid var(--border);
+  border-radius:18px;padding:2rem;
+  grid-column:span 2;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:1.5rem;align-items:center;
+  position:relative;overflow:hidden;
+}
+.budget-total::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--ocean),var(--sand),var(--cliff));
+  animation:shimmer 3s linear infinite;
+  background-size:200%;
+}
+@keyframes shimmer{from{background-position:0%}to{background-position:200%}}
+.btot-item{text-align:center}
+.btot-val{font-family:var(--serif);font-size:2.2rem;font-weight:900;color:var(--ocean)}
+.btot-lbl{font-size:.78rem;color:var(--muted);margin-top:.25rem}
+
+/* ══ PACK LIST ════════════════════════════════════════════════ */
+.pack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem}
+.pack-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:14px;padding:1.4rem 1.6rem;
+  transition:border-color .25s,transform .25s var(--ease);
+}
+.pack-card:hover{border-color:var(--ocean);transform:translateY(-3px)}
+.pack-card-title{
+  font-size:.75rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ocean);margin-bottom:.9rem;
+  display:flex;align-items:center;gap:.5rem;
+}
+.pack-list{display:flex;flex-direction:column;gap:.5rem}
+.pack-list li{
+  font-size:.87rem;color:var(--muted);
+  padding-left:1.2rem;position:relative;
+  line-height:1.5;
+}
+.pack-list li::before{content:'✓';position:absolute;left:0;color:var(--grass);font-size:.8rem}
+.pack-list li.warn::before{content:'!';color:var(--sand);font-weight:700}
+.pack-list li.crit::before{content:'★';color:var(--cliff)}
+
+/* ══ SAFETY ═══════════════════════════════════════════════════ */
+.safety-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.4rem}
+.safety-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:18px;padding:1.8rem;
+  transition:border-color .3s,transform .3s var(--ease);
+}
+.safety-card:hover{border-color:var(--grass);transform:translateY(-4px)}
+.safety-icon{font-size:1.7rem;margin-bottom:.8rem}
+.safety-title{font-size:1rem;font-weight:600;margin-bottom:.7rem}
+.safety-list{display:flex;flex-direction:column;gap:.45rem}
+.safety-list li{
+  font-size:.87rem;color:var(--muted);
+  padding-left:1.3rem;position:relative;line-height:1.55;
+}
+.safety-list li::before{content:'→';position:absolute;left:0;color:var(--grass);font-size:.8rem}
+
+/* ══ FORGET BOX ═══════════════════════════════════════════════ */
+.forget-box{
+  background:linear-gradient(135deg,rgba(192,112,90,.08),rgba(232,201,126,.06));
+  border:1px solid rgba(192,112,90,.25);
+  border-radius:18px;padding:2rem;margin-top:2rem;
+}
+.forget-title{
+  font-family:var(--serif);font-size:1.3rem;font-weight:700;
+  color:var(--cliff);margin-bottom:1rem;
+}
+.forget-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.6rem}
+.forget-item{
+  display:flex;align-items:center;gap:.5rem;
+  font-size:.85rem;color:var(--muted);
+}
+.forget-item::before{content:'⚠';font-size:.8rem;color:var(--cliff)}
+
+/* ══ MARKETPLACE BOX ══════════════════════════════════════════ */
+.marketplace-split{
+  display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;
+  margin-top:2rem;
+}
+.market-box{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:16px;padding:1.6rem;
+}
+.market-label{
+  font-size:.7rem;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;
+  margin-bottom:.9rem;
+}
+.market-label.fb{color:var(--sand)}
+.market-label.new{color:var(--grass)}
+.market-list{display:flex;flex-direction:column;gap:.5rem}
+.market-list li{
+  font-size:.88rem;color:var(--muted);
+  padding-left:1.2rem;position:relative;
+}
+.fb .market-list li::before{content:'✅';position:absolute;left:0;font-size:.75rem}
+.new .market-list li::before{content:'🆕';position:absolute;left:0;font-size:.75rem}
+
+/* ══ FOOTER ═══════════════════════════════════════════════════ */
+footer{
+  background:var(--bg2);
+  border-top:1px solid var(--border);
+  padding:5rem 2rem 3rem;
+  text-align:center;position:relative;overflow:hidden;
+}
+footer::before{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:400px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--ocean),transparent);
+}
+.footer-big{
+  font-family:var(--serif);
+  font-size:clamp(2.5rem,8vw,5rem);
+  font-weight:900;letter-spacing:-.03em;
+  line-height:1.05;
+  margin-bottom:.8rem;
+}
+.footer-big em{color:var(--ocean);font-style:italic}
+.footer-sub{color:var(--muted);max-width:420px;margin:0 auto 2rem;font-size:1rem}
+.footer-contact{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:100px;padding:.7rem 1.6rem;
+  font-size:.88rem;margin-bottom:3rem;
+  transition:border-color .3s,box-shadow .3s;
+}
+.footer-contact:hover{border-color:var(--ocean);box-shadow:0 4px 20px var(--glow-o)}
+.footer-bot{
+  font-size:.78rem;color:var(--muted);
+  padding-top:2rem;border-top:1px solid var(--border);
+}
+
+/* ══ RESPONSIVE ════════════════════════════════════════════════ */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .burger{display:flex}
+  .hero-content{grid-template-columns:1fr;gap:2.5rem}
+  .hero-right{display:none}
+  .hero{min-height:auto;padding:5rem 1.5rem 3rem}
+  .budget-grid{grid-template-columns:1fr}
+  .budget-total{grid-column:span 1}
+  .marketplace-split{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  nav{padding:.8rem 1.2rem}
+  .section{padding:3.5rem 1.2rem}
+  .hero-btns{flex-direction:column}
+  .btn{width:100%;justify-content:center}
+  .timeline-row{grid-template-columns:72px 1fr}
+  .big-stat-row{grid-template-columns:repeat(3,1fr)}
+  .day-tag{width:56px;height:56px}
+}
+</style>
 </head>
 <body>
-    <h1>Hello from GitHub Pages!</h1>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span class="ticker-item">Leave Manchester 06:00 Friday — arrive Cornwall ~1:00 PM</span>
+    <span class="ticker-item">Budget: £200 per person · 10 people · 3 nights</span>
+    <span class="ticker-item">BOOK campsite immediately — Bank Holiday pitches sell out fast</span>
+    <span class="ticker-item">Sleeping bags are NOT optional — nights get cold in Cornwall</span>
+    <span class="ticker-item">Pack waterproof jackets — British weather is unpredictable</span>
+    <span class="ticker-item">Buy tents & chairs on Facebook Marketplace to save £200+</span>
+    <span class="ticker-item">Ksamil gets busy — sorry, wrong trip — Fistral Beach gets busy early!</span>
+    <span class="ticker-item">Download offline maps before you leave Manchester</span>
+    <span class="ticker-item">Electric pitch = bring a long extension lead</span>
+    <span class="ticker-item">St Ives parking fills before 9 AM — park at Lelant Saltings & train in</span>
+    <span class="ticker-item">Land's End is free to walk — just pay for parking (~£7)</span>
+    <span class="ticker-item">Padstow's Rick Stein fish & chips: arrive before noon</span>
+    <span class="ticker-item">Keep valuables locked in cars at all times at campsite</span>
+    <span class="ticker-item">Return Monday evening — estimated back in Manchester ~11:00 PM</span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item">Leave Manchester 06:00 Friday — arrive Cornwall ~1:00 PM</span>
+    <span class="ticker-item">Budget: £200 per person · 10 people · 3 nights</span>
+    <span class="ticker-item">BOOK campsite immediately — Bank Holiday pitches sell out fast</span>
+    <span class="ticker-item">Sleeping bags are NOT optional — nights get cold in Cornwall</span>
+    <span class="ticker-item">Pack waterproof jackets — British weather is unpredictable</span>
+    <span class="ticker-item">Buy tents & chairs on Facebook Marketplace to save £200+</span>
+    <span class="ticker-item">Download offline maps before you leave Manchester</span>
+    <span class="ticker-item">Electric pitch = bring a long extension lead</span>
+    <span class="ticker-item">St Ives parking fills before 9 AM — park at Lelant Saltings & train in</span>
+    <span class="ticker-item">Land's End is free to walk — just pay for parking (~£7)</span>
+    <span class="ticker-item">Padstow's Rick Stein fish & chips: arrive before noon</span>
+    <span class="ticker-item">Keep valuables locked in cars at all times at campsite</span>
+    <span class="ticker-item">Return Monday evening — estimated back in Manchester ~11:00 PM</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-blur"></div>
+  <div class="nav-logo">⛺ Cornwall 2025</div>
+  <ul class="nav-links">
+    <li><a href="#itinerary">Itinerary</a></li>
+    <li><a href="#places">Places</a></li>
+    <li><a href="#gear">Gear & Budget</a></li>
+    <li><a href="#pack">Pack List</a></li>
+    <li><a href="#safety">Safety</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="toggle" id="themeToggle">
+      <div class="toggle-thumb"><span id="themeIcon">🌙</span></div>
+    </div>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="drawer" id="drawer">
+  <a href="#itinerary" onclick="closeDrawer()">Itinerary</a>
+  <a href="#places" onclick="closeDrawer()">Places</a>
+  <a href="#gear" onclick="closeDrawer()">Gear & Budget</a>
+  <a href="#pack" onclick="closeDrawer()">Pack List</a>
+  <a href="#safety" onclick="closeDrawer()">Safety</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="waves-bg">
+    <div class="wave-layer"></div>
+    <div class="wave-layer"></div>
+    <div class="wave-layer"></div>
+  </div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Late Summer Bank Holiday 2025</div>
+      <h1 class="hero-h1">
+        <span class="accent">Cornwall</span><br>
+        calls the<br>
+        <span class="accent2">crew</span>
+      </h1>
+      <p class="hero-sub">Ten people. Two cars. Three nights under canvas on the finest stretch of British coastline. Fistral Beach, St Ives, Land's End — this is the Bank Holiday you'll still be talking about in December.</p>
+      <div class="hero-pills">
+        <div class="pill ocean">🏕️ Perranporth / Newquay base</div>
+        <div class="pill sand">💰 £200 per person</div>
+        <div class="pill ocean">👥 10 people · 2 cars</div>
+        <div class="pill sand">3 nights camping</div>
+      </div>
+      <div class="hero-btns">
+        <a href="#itinerary" class="btn btn-primary">View Full Plan →</a>
+        <a href="#gear" class="btn btn-ghost">Gear & Budget</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="info-stack">
+        <div class="info-card">
+          <div class="info-card-label">🚗 The Route</div>
+          <div class="route-row">
+            <span>Manchester</span>
+            <span class="route-arrow">→</span>
+            <span>M6 South</span>
+            <span class="route-arrow">→</span>
+            <span>A30</span>
+            <span class="route-arrow">→</span>
+            <span>Perranporth</span>
+          </div>
+          <div class="info-card-sub">~5.5 hrs · approx 320 miles each way</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">⏰ Key Times</div>
+          <div class="info-card-value">Leave 06:00 Friday</div>
+          <div class="info-card-sub">Arrive campsite ~13:00 · Return Monday ~17:00 · Home ~23:00</div>
+        </div>
+        <div class="big-stat-row">
+          <div class="bstat"><div class="bstat-num">10</div><div class="bstat-lbl">People</div></div>
+          <div class="bstat"><div class="bstat-num">3</div><div class="bstat-lbl">Nights</div></div>
+          <div class="bstat"><div class="bstat-num">£200</div><div class="bstat-lbl">Budget pp</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule"/>
+
+<!-- ITINERARY -->
+<div class="section" id="itinerary">
+  <div class="s-head reveal">
+    <div class="s-eye">Hour by hour</div>
+    <h2 class="s-title">Full <em>itinerary</em></h2>
+    <p class="s-desc">From the 06:00 Friday departure through to rolling back into Manchester late Monday night — every stop, every timing, every detail.</p>
+  </div>
+
+  <!-- FRIDAY -->
+  <div class="day-block reveal d1">
+    <div class="day-header">
+      <div class="day-tag">
+        <span class="day-tag-day">Day</span>
+        <span class="day-tag-name">Fri</span>
+      </div>
+      <div class="day-title-wrap">
+        <div class="day-date-pill">Friday · Late August Bank Holiday Weekend</div>
+        <div class="day-h3">The Drive Down & First Night</div>
+        <div class="day-vibe">Alarm clocks, motorway coffee, and the moment you see the sea</div>
+      </div>
+    </div>
+    <div class="day-timeline">
+      <div class="timeline-row">
+        <div class="t-time">05:00</div>
+        <div class="t-content">
+          <div class="t-label">Wake up & final checks</div>
+          <div class="t-desc">Pack the cars the night before. Morning: wallets, ID, phone chargers, sleeping bags. Grab breakfast at home — no time to stop early.</div>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="t-time">06:00</div>
+        <div class="t-content">
+          <div class="t-label">🚗 Leave Manchester — sharp</div>
+          <div class="t-desc">Two cars, 10 people. M6 South → M5 → A30. Beat the Bank Holiday traffic leaving early is the single best decision of the weekend. Share live location on WhatsApp throughout the drive.</div>
+          <span class="t-tag tag-cliff">🔑 Critical: 06:00 means 06:00</span>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="t-time">08:00</div>
+        <div class="t-content">
+          <div class="t-label">First fuel & comfort stop</div>
+          <div class="t-desc">Stafford or Strensham services on M5. Fuel both cars, coffee, snacks. Swap drivers if needed. Keep it under 30 minutes.</div>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="t-time">11:00</div>
+        <div class="t-content">
+          <div class="t-label">Second stop — Exeter or Bodmin</div>
+          <div class="t-desc">Final stretch on A30 into Cornwall. You're nearly there. Good point to grab a quick lunch — pasties from a local bakery if you see one.</div>
+          <span class="t-tag tag-sand">🥐 Cornwall pasties start here</span>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="t-time">13:00</div>
+        <div class="t-content">
+          <div class="t-label">🏕️ Arrive campsite — Perranporth / Newquay area</div>
+          <div class="t-desc">Check in. Get your electric pitches. All 10 people pitch the two big tents together — it takes under an hour when everyone helps. Assign sleeping arrangements now to avoid confusion at midnight.</div>
+          <span class="t-tag tag-ocean">Recommended: Perran Sands or Trevellas Manor Farm</span>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="t-time">15:00</div>
+        <div class="t-content">
+          <div class="t-label">🌊 Quick walk to Perranporth Beach</div>
+          <div class="t-desc">First Cornwall beach visit. 3-mile stretch of golden sand. Easy 15-minute walk from most Perranporth campsites. Blow off the motorway cobwebs.</div>
+          <span class="t-tag tag-ocean">One of Cornwall's finest beaches</span>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="t-time">17:30</div>
+        <div class="t-content">
+          <div class="t-label">BBQ setup & first evening</div>
+          <div class="t-desc">Light the BBQ. Cook together. Fold-out chairs, lanterns, music. This is the evening everyone remembers. Keep it relaxed — big days ahead tomorrow and Sunday.</div>
+          <span class="t-tag tag-grass">🍖 Classic first-night BBQ</span>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="t-time">21:00</div>
+        <div class="t-content">
+          <div class="t-label">Campfire / evening wind-down</div>
+          <div class="t-desc">Check campsite rules on open fires. Many allow fire pits. Charge phones on the electric pitch extension lead. Early night — 08:00 Saturday start.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SATURDAY -->
+  <div class="day-block reveal d1">
+    <div class="day-header">
+      <div class="day-tag">
+        <div class="day-tag-day">Day</div>
+        <div class="day-tag-name">Sat</div>
+      </div>
+      <div class="day-title-wrap">
+        <div class="day-date-pill">Saturday · The Big Beach Day</div>
+        <div class="day-h3">Newquay, Fistral & Perranporth</div>
+        <div class="day-vibe">Cornwall's surf coast at its absolute best</div>
+      </div>
+    </div>
+    <div class="day-timeline">
+      <div class="timeline-row">
+        <div class="t-time">08:00</div>
+        <div class="t-content">
+          <div class="t-label">Camp breakfast together</div>
+          <div class="t-desc">Gas stove in action. Bacon, eggs, bread, tea, coffee. The group camp breakfast is a core memory — don't skip it for a café. Takes 30 minutes and costs pennies.</div>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="t-time">09:30</div>
+        <div class="t-content">
+          <div class="t-label">🏄 Drive to Fistral Beach, Newquay (15 min)</div>
+          <div class="t-desc">Cornwall's most famous surf beach. Arrive early before it gets busy. Walk the headland, watch the surfers, swim if the swell is manageable. Lifeguards on patrol in summer.</div>
+          <span class="t-tag tag-ocean">⚠ Swim between the flags — always</span>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="t-time">11:30</div>
+        <div class="t-content">
+          <div class="t-label">Explore Newquay town</div>
+          <div class="t-desc">Walk up into Newquay for lunch. Great fish & chip spots along the harbour. Grab ice cream on the way back. Browse the surf shops if that's your thing.</div>
+          <span class="t-tag tag-sand">🐟 Harbour Fish & Chips: worth it</span>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="t-time">14:30</div>
+        <div class="t-content">
+          <div class="t-label">Back to Perranporth Beach — afternoon session</div>
+          <div class="t-desc">Your home beach for the weekend. More relaxed than Fistral, spectacular at low tide when the sand stretches forever. Great for a long walk together at the water's edge.</div>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="t-time">17:30</div>
+        <div class="t-content">
+          <div class="t-label">Return to camp — cook evening meal</div>
+          <div class="t-desc">Gas stove evening. Pasta, curries, or a second BBQ. Pick up supplies from the Co-op in Perranporth if needed. Low-key evening — save energy for Sunday.</div>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="t-time">20:30</div>
+        <div class="t-content">
+          <div class="t-label">Optional: sunset walk on the cliff path</div>
+          <div class="t-desc">The SW Coast Path above Perranporth gives astonishing Atlantic sunset views. 30-minute easy walk from the beach car park. Torches in pockets for the walk back.</div>
+          <span class="t-tag tag-sand">🌅 Best sunset view of the whole trip</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUNDAY -->
+  <div class="day-block reveal d1">
+    <div class="day-header">
+      <div class="day-tag">
+        <div class="day-tag-day">Day</div>
+        <div class="day-tag-name">Sun</div>
+      </div>
+      <div class="day-title-wrap">
+        <div class="day-date-pill">Sunday · The Iconic Spots Day</div>
+        <div class="day-h3">St Ives → Land's End → Minack Theatre</div>
+        <div class="day-vibe">The postcard version of Cornwall — every single mile of it</div>
+      </div>
+    </div>
+    <div class="day-timeline">
+      <div class="timeline-row">
+        <div class="t-time">07:30</div>
+        <div class="t-content">
+          <div class="t-label">Early start — quick breakfast & go</div>
+          <div class="t-desc">Sunday needs an early start. St Ives in summer gets congested by 09:30. Quick breakfast at camp, packed lunches made the night before.</div>
+          <span class="t-tag tag-cliff">⏰ Earlybird rule applies today</span>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="t-time">08:15</div>
+        <div class="t-content">
+          <div class="t-label">🚂 Drive to Lelant Saltings — park & train to St Ives</div>
+          <div class="t-desc">DO NOT drive into St Ives. Park at Lelant Saltings (free or cheap), take the stunning coastal branch line into St Ives (10 min, views across Carbis Bay). Much easier for a group of 10.</div>
+          <span class="t-tag tag-sand">Pro tip: train is half the experience</span>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="t-time">09:00</div>
+        <div class="t-content">
+          <div class="t-label">🎨 St Ives — 2 hours</div>
+          <div class="t-desc">Wander the cobbled streets before the crowds arrive. Porthmeor Beach for photos, the Tate St Ives building on the seafront, the old harbour with fishing boats. Cornish pasty from a proper bakery here.</div>
+          <span class="t-tag tag-ocean">Most photogenic town in Cornwall</span>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="t-time">11:30</div>
+        <div class="t-content">
+          <div class="t-label">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Drive to Land's End (45 min)</div>
+          <div class="t-desc">The tip of Britain. Walk out to the actual headland — no ticket needed, just park (~£7 per car). The visitor centre is avoidable. The cliffs and Atlantic views are free and spectacular. Iconic group photo here.</div>
+          <span class="t-tag tag-grass">📸 Best group photo of the trip</span>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="t-time">13:30</div>
+        <div class="t-content">
+          <div class="t-label">🎭 Minack Theatre (20 min from Land's End)</div>
+          <div class="t-desc">The most dramatic theatre in Britain — carved into a clifftop above Porthcurno beach. Even without a show, the terraced garden/theatre is open to visitors. Staggering views. Spend 45–60 minutes here.</div>
+          <span class="t-tag tag-sand">⚠ Check performance schedule — may need booking</span>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="t-time">15:30</div>
+        <div class="t-content">
+          <div class="t-label">Drive back to camp via Penzance</div>
+          <div class="t-desc">Quick stop in Penzance or Hayle for supplies. Evening back at camp — cook, relax, share photos from the day. Last full night on site.</div>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="t-time">19:00</div>
+        <div class="t-content">
+          <div class="t-label">Final camp dinner & evening together</div>
+          <div class="t-desc">The last proper group evening. Make it count. Good food, good company, lanterns lit. Pack as much as you can tonight to ease the Monday morning rush.</div>
+          <span class="t-tag tag-grass">🌟 Start packing non-essentials tonight</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MONDAY -->
+  <div class="day-block reveal d1">
+    <div class="day-header">
+      <div class="day-tag">
+        <div class="day-tag-day">Day</div>
+        <div class="day-tag-name">Mon</div>
+      </div>
+      <div class="day-title-wrap">
+        <div class="day-date-pill">Monday · Bank Holiday · Final Day</div>
+        <div class="day-h3">Tintagel, Padstow & Home</div>
+        <div class="day-vibe">One last adventure before the long drive back north</div>
+      </div>
+    </div>
+    <div class="day-timeline">
+      <div class="timeline-row">
+        <div class="t-time">08:00</div>
+        <div class="t-content">
+          <div class="t-label">Strike camp — everyone helps</div>
+          <div class="t-desc">Check-out is usually 10:00–11:00. All 10 people take down both tents together — it takes about 1 hour. Cars packed, pitch left clean. Leave site no later than 10:30.</div>
+          <span class="t-tag tag-cliff">⚠ Leave the pitch spotless — campsite rules</span>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="t-time">10:30</div>
+        <div class="t-content">
+          <div class="t-label">🏰 Drive to Tintagel Castle (50 min)</div>
+          <div class="t-desc">Legendary clifftop castle ruin — birthplace of Arthurian legend. Spectacular coastal setting. English Heritage site: entry ~£15 per adult (book online in advance to skip queues). The new bridge across the gorge is stunning.</div>
+          <span class="t-tag tag-ocean">Book Tintagel tickets online beforehand</span>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="t-time">13:00</div>
+        <div class="t-content">
+          <div class="t-label">🦞 Drive to Padstow (45 min)</div>
+          <div class="t-desc">Cornwall's most famous foodie harbour town. Rick Stein fish & chips on the quay is the classic move. The harbour is beautiful — walk it, eat on a bench, watch the boats. Last proper Cornish meal.</div>
+          <span class="t-tag tag-sand">🐟 Rick Stein Takeaway: queue early, worth it</span>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="t-time">15:00</div>
+        <div class="t-content">
+          <div class="t-label">⛽ Fuel up & begin the drive home</div>
+          <div class="t-desc">Fuel both cars before leaving Cornwall — petrol gets more expensive on the motorway. A30 → M5 → M6. Bank Holiday traffic northbound can be heavy after 16:00. Leave on time.</div>
+          <span class="t-tag tag-cliff">Share live location from here to Manchester</span>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="t-time">17:30</div>
+        <div class="t-content">
+          <div class="t-label">Motorway stop — Exeter or Taunton</div>
+          <div class="t-desc">Fuel, coffee, food for the remaining 3+ hours. M5/M6 can be slow on Bank Holiday Mondays after 17:00. Stay patient, keep everyone updated via group chat.</div>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="t-time">23:00</div>
+        <div class="t-content">
+          <div class="t-label">🏠 Back in Manchester</div>
+          <div class="t-desc">Estimated arrival ~23:00 depending on traffic. Drop everyone off. Gear can be sorted the next day. You've done it — a proper Bank Holiday camping trip to Cornwall and back.</div>
+          <span class="t-tag tag-grass">✓ Trip complete</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="rule"/>
+
+<!-- PLACES -->
+<div class="section" id="places">
+  <div class="s-head reveal">
+    <div class="s-eye">The highlights</div>
+    <h2 class="s-title">Must-visit <em>places</em></h2>
+    <p class="s-desc">Nine of Cornwall's finest — beaches, castles, cliffs and harbour towns, all within reach of your Perranporth base.</p>
+  </div>
+
+  <div class="places-grid">
+    <div class="place-card reveal d1">
+      <div class="place-num">01</div>
+      <div class="place-icon">🏄</div>
+      <div class="place-name">Fistral Beach</div>
+      <div class="place-type"><span class="t-tag tag-ocean">Saturday morning</span></div>
+      <div class="place-desc">Cornwall's most famous surf beach. Rolling Atlantic swells, a wide sandy bay, lifeguards on patrol. Great for swimming, bodyboarding or just watching the surfers do their thing from the headland.</div>
+      <div class="place-tip"><strong>Tip:</strong> Arrive by 09:30 or parking becomes a battle. Swim between the flags — the rip currents here are real.</div>
+    </div>
+    <div class="place-card reveal d2">
+      <div class="place-num">02</div>
+      <div class="place-icon">🌊</div>
+      <div class="place-name">Perranporth Beach</div>
+      <div class="place-type"><span class="t-tag tag-sand">Your home beach</span></div>
+      <div class="place-desc">Three miles of golden sand backed by dunes. Likely walking distance from your campsite. Quieter than Fistral, just as beautiful. Spectacular at low tide when the sand feels endless.</div>
+      <div class="place-tip"><strong>Tip:</strong> Walk north at low tide to the Chapel Rock — great photo spot. The Watering Hole pub is literally on the beach.</div>
+    </div>
+    <div class="place-card reveal d3">
+      <div class="place-num">03</div>
+      <div class="place-icon">🎨</div>
+      <div class="place-name">St Ives</div>
+      <div class="place-type"><span class="t-tag tag-ocean">Sunday 09:00–11:30</span></div>
+      <div class="place-desc">The most beautiful town in Cornwall. Cobbled lanes, whitewashed cottages, turquoise water in the harbour, world-class galleries. Porthmeor Beach on the north side is a gem. Come early, it transforms by midday.</div>
+      <div class="place-tip"><strong>Tip:</strong> Park at Lelant Saltings and take the coastal branch line — easier with 10 people and the train is half the experience.</div>
+    </div>
+    <div class="place-card reveal d1">
+      <div class="place-num">04</div>
+      <div class="place-icon">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+      <div class="place-name">Land's End</div>
+      <div class="place-type"><span class="t-tag tag-grass">Sunday 12:00–13:30</span></div>
+      <div class="place-desc">The most south-westerly point of mainland Britain. Rugged granite cliffs dropping into the Atlantic. The visitor centre is skippable — the free walk out to the headland is not. One of those places that genuinely moves you.</div>
+      <div class="place-tip"><strong>Tip:</strong> Parking ~£7 per car. Walk past the commercial stuff to the actual point. Best group photo of the whole trip.</div>
+    </div>
+    <div class="place-card reveal d2">
+      <div class="place-num">05</div>
+      <div class="place-icon">🎭</div>
+      <div class="place-name">Minack Theatre</div>
+      <div class="place-type"><span class="t-tag tag-sand">Sunday 13:30–15:00</span></div>
+      <div class="place-desc">A theatre carved into a clifftop above Porthcurno. Terraced granite seating, a stage that overlooks the Atlantic. Even on a non-performance day the gardens are open and the views are extraordinary.</div>
+      <div class="place-tip"><strong>Tip:</strong> Entry ~£6 per person. Check if a performance is on — seeing a show here is a bucket-list experience. Book well ahead if so.</div>
+    </div>
+    <div class="place-card reveal d3">
+      <div class="place-num">06</div>
+      <div class="place-icon">🏰</div>
+      <div class="place-name">Tintagel Castle</div>
+      <div class="place-type"><span class="t-tag tag-cliff">Monday 10:30–12:30</span></div>
+      <div class="place-desc">Clifftop castle ruins wrapped in Arthurian legend. English Heritage site perched on a dramatic headland. The new footbridge suspended between the mainland and the island castle is a genuinely thrilling walk.</div>
+      <div class="place-tip"><strong>Tip:</strong> Book online in advance (~£15pp). Bring a waterproof — it's exposed up there and the wind off the sea hits hard.</div>
+    </div>
+    <div class="place-card reveal d1">
+      <div class="place-num">07</div>
+      <div class="place-icon">🦞</div>
+      <div class="place-name">Padstow</div>
+      <div class="place-type"><span class="t-tag tag-sand">Monday lunch</span></div>
+      <div class="place-desc">Cornwall's most celebrated foodie town on the Camel Estuary. Rick Stein fish & chips on the quay is the pilgrimage. Beautiful working harbour, great bakeries, coastal walk across to Rock via the ferry.</div>
+      <div class="place-tip"><strong>Tip:</strong> Queue at Rick Stein Takeaway early — it gets long by 12:30. Eat on a bench by the water with the boats. Perfect send-off meal.</div>
+    </div>
+    <div class="place-card reveal d2">
+      <div class="place-num">08</div>
+      <div class="place-icon">💡</div>
+      <div class="place-name">Godrevy Lighthouse</div>
+      <div class="place-type"><span class="t-tag tag-ocean">Optional — Saturday PM</span></div>
+      <div class="place-desc">The lighthouse that inspired Virginia Woolf's To the Lighthouse. Stunning headland walk with views of St Ives Bay and, if you're lucky, grey seals on the rocks below. National Trust car park — free with membership.</div>
+      <div class="place-tip"><strong>Tip:</strong> Easy 2-mile coastal walk. Seals are regularly spotted on the rocks in summer. Worth the detour if you have time Saturday.</div>
+    </div>
+    <div class="place-card reveal d3">
+      <div class="place-num">09</div>
+      <div class="place-icon">🌿</div>
+      <div class="place-name">Eden Project</div>
+      <div class="place-type"><span class="t-tag tag-grass">Optional if time allows</span></div>
+      <div class="place-desc">The world's largest indoor rainforest in a former clay quarry. Massive bio-domes housing tropical and Mediterranean environments. A full half-day at minimum. Great if rain washes out a beach plan.</div>
+      <div class="place-tip"><strong>Tip:</strong> Book online for discounted entry (~£25–30pp). 25 minutes from Perranporth. Best wet-weather backup plan you'll ever have.</div>
+    </div>
+  </div>
+</div>
+
+<hr class="rule"/>
+
+<!-- GEAR & BUDGET -->
+<div class="section" id="gear">
+  <div class="s-head reveal">
+    <div class="s-eye">What you need & what it costs</div>
+    <h2 class="s-title">Gear & <em>budget</em></h2>
+    <p class="s-desc">First-time camping for 10 — most kit bought second-hand, a few items new. One clean total that stays inside £1,000 for the group.</p>
+  </div>
+
+  <div class="budget-grid">
+    <div class="budget-card reveal d1">
+      <div class="budget-icon">⛺</div>
+      <div class="budget-title">Shelter</div>
+      <div class="budget-range">£100–£200</div>
+      <ul class="budget-items">
+        <li>2 × 6-person family tents (used)</li>
+        <li>Spare guy ropes & tent pegs</li>
+        <li>Tent mallet</li>
+      </ul>
+      <div class="budget-where"><strong>📱 Facebook Marketplace</strong> — search locally, collect in Manchester</div>
+    </div>
+    <div class="budget-card reveal d2">
+      <div class="budget-icon">😴</div>
+      <div class="budget-title">Sleeping</div>
+      <div class="budget-range">£80–£150</div>
+      <ul class="budget-items">
+        <li>10 × single airbeds (pump included)</li>
+        <li>10 × sleeping bags (don't skip these)</li>
+        <li>10 × pillows or pillow cases</li>
+      </ul>
+      <div class="budget-where"><strong>📱 Facebook Marketplace</strong> — airbeds · <strong>🛒 Buy new</strong> sleeping bags</div>
+    </div>
+    <div class="budget-card reveal d3">
+      <div class="budget-icon">🍳</div>
+      <div class="budget-title">Cooking</div>
+      <div class="budget-range">£45–£60</div>
+      <ul class="budget-items">
+        <li>2-burner gas camp stove</li>
+        <li>2 × gas canisters</li>
+        <li>Pots, pans, utensils</li>
+        <li>Washing-up bowl & soap</li>
+      </ul>
+      <div class="budget-where"><strong>🛒 Buy new</strong> — gas stove & canisters; rest from Marketplace</div>
+    </div>
+    <div class="budget-card reveal d4">
+      <div class="budget-icon">🔥</div>
+      <div class="budget-title">BBQ</div>
+      <div class="budget-range">£30–£40</div>
+      <ul class="budget-items">
+        <li>1 × portable charcoal BBQ</li>
+        <li>Charcoal bag (3 kg minimum)</li>
+        <li>Firelighters & long matches</li>
+        <li>BBQ tongs & grill brush</li>
+      </ul>
+      <div class="budget-where"><strong>🛒 Buy new</strong> — Argos or Asda, simple disposable or budget grill</div>
+    </div>
+    <div class="budget-card reveal d1">
+      <div class="budget-icon">🪑</div>
+      <div class="budget-title">Seating & Lighting</div>
+      <div class="budget-range">£90–£140</div>
+      <ul class="budget-items">
+        <li>10 × folding camping chairs</li>
+        <li>1–2 folding tables</li>
+        <li>4 × LED camping lanterns</li>
+        <li>Head torches (one per person)</li>
+      </ul>
+      <div class="budget-where"><strong>📱 Facebook Marketplace</strong> — chairs & tables; <strong>🛒 new</strong> lanterns</div>
+    </div>
+    <div class="budget-card reveal d2">
+      <div class="budget-icon">📦</div>
+      <div class="budget-title">Other Essentials</div>
+      <div class="budget-range">£65–£85</div>
+      <ul class="budget-items">
+        <li>Cool box (ice drinks all weekend)</li>
+        <li>Power banks × 2–3</li>
+        <li>Long extension lead (electric pitch)</li>
+        <li>Bin bags, toilet roll, first aid kit</li>
+      </ul>
+      <div class="budget-where"><strong>📱 Marketplace</strong> cool box · <strong>🛒 new</strong> power banks & extension lead</div>
+    </div>
+    <div class="budget-card reveal d3">
+      <div class="budget-icon">🏕️</div>
+      <div class="budget-title">Campsite (2 pitches × 3 nights)</div>
+      <div class="budget-range">£180–£300</div>
+      <ul class="budget-items">
+        <li>2 × electric pitches (10A minimum)</li>
+        <li>3 nights Friday–Monday</li>
+        <li>Bank Holiday premium may apply</li>
+        <li>Book immediately — these sell out!</li>
+      </ul>
+      <div class="budget-where"><strong>⚡ Book online now</strong> — Perran Sands, Trevellas Manor Farm, or Hendra Holiday Park</div>
+    </div>
+
+    <!-- Total Banner -->
+    <div class="budget-total reveal">
+      <div class="btot-item">
+        <div class="btot-val">£590–£975</div>
+        <div class="btot-lbl">Total group cost</div>
+      </div>
+      <div class="btot-item">
+        <div class="btot-val">£59–£97</div>
+        <div class="btot-lbl">Per person (gear)</div>
+      </div>
+      <div class="btot-item">
+        <div class="btot-val">£200</div>
+        <div class="btot-lbl">Budget per person</div>
+      </div>
+      <div class="btot-item">
+        <div class="btot-val">£100+</div>
+        <div class="btot-lbl">Spending money left</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marketplace split -->
+  <div class="marketplace-split reveal">
+    <div class="market-box">
+      <div class="market-label fb">📱 Buy on Facebook Marketplace</div>
+      <ul class="market-list fb">
+        <li>Family tents (6-person)</li>
+        <li>Camping chairs (all 10)</li>
+        <li>Cool box</li>
+        <li>Folding tables</li>
+        <li>Airbeds</li>
+      </ul>
+    </div>
+    <div class="market-box">
+      <div class="market-label new">🛒 Buy New</div>
+      <ul class="market-list new">
+        <li>Gas stove & canisters</li>
+        <li>LED lanterns & head torches</li>
+        <li>BBQ + charcoal</li>
+        <li>Sleeping bags</li>
+        <li>Tent pegs & mallet</li>
+        <li>Extension lead & power banks</li>
+        <li>First aid kit</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<hr class="rule"/>
+
+<!-- PACK LIST -->
+<div class="section" id="pack">
+  <div class="s-head reveal">
+    <div class="s-eye">Don't forget a thing</div>
+    <h2 class="s-title">Complete <em>pack list</em></h2>
+    <p class="s-desc">Everything per person, everything for the group — organised by category. Screenshot this before you pack.</p>
+  </div>
+
+  <div class="pack-grid">
+    <div class="pack-card reveal d1">
+      <div class="pack-card-title">🛏️ Sleeping</div>
+      <ul class="pack-list">
+        <li class="crit">Sleeping bag — CRITICAL, nights are cold</li>
+        <li class="warn">Pillow or pillow case stuffed with clothes</li>
+        <li>Airbed (group kit)</li>
+        <li>Small blanket as extra layer</li>
+        <li>Eye mask & ear plugs (optional)</li>
+      </ul>
+    </div>
+    <div class="pack-card reveal d2">
+      <div class="pack-card-title">👕 Clothes</div>
+      <ul class="pack-list">
+        <li class="crit">Waterproof jacket — non-negotiable in Cornwall</li>
+        <li>2–3 swimwear sets</li>
+        <li>Warm fleece or hoodie for evenings</li>
+        <li>3 changes of clothes</li>
+        <li>Comfortable walking shoes</li>
+        <li>Flip flops for site & beach</li>
+        <li>Warm socks for night</li>
+      </ul>
+    </div>
+    <div class="pack-card reveal d3">
+      <div class="pack-card-title">🔌 Tech & Power</div>
+      <ul class="pack-list">
+        <li class="crit">Extension lead (for electric pitch)</li>
+        <li class="crit">Power bank (fully charged)</li>
+        <li>Phone charger cable</li>
+        <li>Portable speaker</li>
+        <li>Camera or phone waterproof case</li>
+        <li>Head torch with batteries</li>
+      </ul>
+    </div>
+    <div class="pack-card reveal d4">
+      <div class="pack-card-title">🧴 Toiletries</div>
+      <ul class="pack-list">
+        <li class="crit">Toilet roll — campsites run out</li>
+        <li>Toothbrush & paste</li>
+        <li>Shower gel, shampoo</li>
+        <li>SPF 50 sunscreen</li>
+        <li>Insect repellent</li>
+        <li>Small towel (quick-dry best)</li>
+        <li>Deodorant</li>
+      </ul>
+    </div>
+    <div class="pack-card reveal d1">
+      <div class="pack-card-title">🍽️ Food & Cooking</div>
+      <ul class="pack-list">
+        <li>Plates, bowls, mugs (lightweight)</li>
+        <li>Cutlery set</li>
+        <li>Bottle opener & corkscrew</li>
+        <li>Tea bags, coffee, sugar</li>
+        <li>Snacks for the drive</li>
+        <li>BBQ food for Friday evening</li>
+        <li>Washing-up liquid & sponge</li>
+      </ul>
+    </div>
+    <div class="pack-card reveal d2">
+      <div class="pack-card-title">🏥 Health & Safety</div>
+      <ul class="pack-list">
+        <li class="crit">First aid kit (plasters, antiseptic, paracetamol)</li>
+        <li class="warn">Any personal medication — easy to forget</li>
+        <li>Antihistamine tablets</li>
+        <li>After-sun lotion</li>
+        <li>Hand sanitiser</li>
+        <li>Face masks (optional)</li>
+      </ul>
+    </div>
+    <div class="pack-card reveal d3">
+      <div class="pack-card-title">📋 Documents & Money</div>
+      <ul class="pack-list">
+        <li class="crit">Campsite booking confirmation (screenshot)</li>
+        <li class="crit">Tintagel tickets if pre-booked</li>
+        <li>Driving licence (if driving)</li>
+        <li>Cash for parking, market stalls</li>
+        <li>Bank card & backup card</li>
+        <li>Car insurance docs & emergency number</li>
+      </ul>
+    </div>
+    <div class="pack-card reveal d4">
+      <div class="pack-card-title">🚗 Car Essentials</div>
+      <ul class="pack-list">
+        <li class="crit">Offline Google Maps downloaded</li>
+        <li>Car phone mount</li>
+        <li>Spare bags & carrier bags</li>
+        <li>Bin bag for car litter</li>
+        <li>Car snack box</li>
+        <li>Change for parking meters</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Things people forget box -->
+  <div class="forget-box reveal">
+    <div class="forget-title">⚠️ Classic Things People Forget</div>
+    <div class="forget-grid">
+      <div class="forget-item">Sleeping bags</div>
+      <div class="forget-item">Extension lead</div>
+      <div class="forget-item">Toilet roll</div>
+      <div class="forget-item">Pillows</div>
+      <div class="forget-item">Bin bags</div>
+      <div class="forget-item">Bottle opener</div>
+      <div class="forget-item">Can opener</div>
+      <div class="forget-item">Sunscreen</div>
+      <div class="forget-item">Waterproof jacket</div>
+      <div class="forget-item">First aid kit</div>
+      <div class="forget-item">Tent pegs (spare)</div>
+      <div class="forget-item">Phone charger</div>
+      <div class="forget-item">Cash for parking</div>
+      <div class="forget-item">Personal medication</div>
+    </div>
+  </div>
+</div>
+
+<hr class="rule"/>
+
+<!-- SAFETY -->
+<div class="section" id="safety">
+  <div class="s-head reveal">
+    <div class="s-eye">Safe & sorted</div>
+    <h2 class="s-title">Safety & <em class="sand">essentials</em></h2>
+    <p class="s-desc">Ten people, first-time camping, Bank Holiday weekend. Keep everyone safe so the memories stay good ones.</p>
+  </div>
+
+  <div class="safety-grid">
+    <div class="safety-card reveal d1">
+      <div class="safety-icon">🌊</div>
+      <div class="safety-title">Beach & Water Safety</div>
+      <ul class="safety-list">
+        <li>Always swim between the red and yellow RNLI flags</li>
+        <li>Never swim at a beach without lifeguard cover</li>
+        <li>Rip currents exist at Fistral — if caught, swim parallel to shore</li>
+        <li>Check tide times before beach walks in coves</li>
+        <li>Keep children in sight at all times</li>
+        <li>Rough sea = no swimming, no exceptions</li>
+      </ul>
+    </div>
+    <div class="safety-card reveal d2">
+      <div class="safety-icon">🏕️</div>
+      <div class="safety-title">Campsite Safety</div>
+      <ul class="safety-list">
+        <li>Keep all valuables locked in cars overnight</li>
+        <li>Never leave gas stove unattended when lit</li>
+        <li>Never use gas stove inside the tent — carbon monoxide risk</li>
+        <li>Follow campsite rules on noise after 22:00</li>
+        <li>Know where the site first-aid point is on arrival</li>
+        <li>Don't block access routes with gear</li>
+      </ul>
+    </div>
+    <div class="safety-card reveal d3">
+      <div class="safety-icon">🚗</div>
+      <div class="safety-title">Driving Safety</div>
+      <ul class="safety-list">
+        <li>Share live location (WhatsApp / Google Maps) for whole journey</li>
+        <li>Keep 30-minute stops every 2–2.5 hours</li>
+        <li>Driver swap if anyone feels tired — no pride, just do it</li>
+        <li>Bank Holiday M5/M6 is busy — leave at 06:00 sharp</li>
+        <li>Both cars keep each other in sight where possible</li>
+        <li>Agree a meeting point if cars get separated</li>
+      </ul>
+    </div>
+    <div class="safety-card reveal d4">
+      <div class="safety-icon">🌤️</div>
+      <div class="safety-title">Weather</div>
+      <ul class="safety-list">
+        <li>Check the Met Office forecast the night before each day</li>
+        <li>Cornwall Bank Holiday: 15–21°C, chance of showers any day</li>
+        <li>Bring waterproofs even on sunny-forecast days</li>
+        <li>Clifftop walks (Land's End, Minack) are very exposed to wind</li>
+        <li>UV index can be high in August — sunscreen every day</li>
+        <li>Nights in tents: 10–14°C — sleeping bag is not optional</li>
+      </ul>
+    </div>
+    <div class="safety-card reveal d1">
+      <div class="safety-icon">📞</div>
+      <div class="safety-title">Emergency Contacts</div>
+      <ul class="safety-list">
+        <li>Emergency services: 999</li>
+        <li>Coastguard: 999 (ask for Coastguard)</li>
+           <li>RNLI water emergency: 999</li>
+        <li>NHS non-emergency: 111</li>
+        <li>Cornwall Police: 101</li>
+        <li>Breakdown: RAC 0333 2000 999 · AA 0800 887 766</li>
+      </ul>
+    </div>
+    <div class="safety-card reveal d2">
+      <div class="safety-icon">💊</div>
+      <div class="safety-title">Health Tips</div>
+      <ul class="safety-list">
+        <li>Carry paracetamol, ibuprofen, antihistamines</li>
+        <li>Keep drinking water on you at all times</li>
+        <li>Campsite tap water is safe to drink</li>
+        <li>After-sun lotion for tired skin in the evenings</li>
+        <li>Insect repellent for evenings near grass and trees</li>
+        <li>Any allergies — tell the group before you go</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<hr class="rule"/>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-big">See you<br><em>down there</em></div>
+  <p class="footer-sub">Three nights under canvas, the Atlantic on the doorstep, and ten people making memories. Cornwall is waiting.</p>
+  <a href="tel:07776937836" class="footer-contact">
+    📞 Sai Anandapu &nbsp;·&nbsp; 07776937836
+  </a>
+  <div class="footer-bot">
+    <p>If you need anything, call Sai: 07776937836 &nbsp;·&nbsp; Designed by Sai Anandapu &nbsp;·&nbsp; Cornwall Bank Holiday 2025</p>
+  </div>
+</footer>
+
+<script>
+const html=document.documentElement;
+document.getElementById('themeToggle').addEventListener('click',()=>{
+  const dark=html.getAttribute('data-theme')==='dark';
+  html.setAttribute('data-theme',dark?'light':'dark');
+  document.getElementById('themeIcon').textContent=dark?'☀️':'🌙';
+});
+const burger=document.getElementById('burger');
+const drawer=document.getElementById('drawer');
+let open=false;
+burger.addEventListener('click',()=>{
+  open=!open;
+  drawer.classList.toggle('open',open);
+  const s=burger.querySelectorAll('span');
+  if(open){s[0].style.transform='rotate(45deg) translate(5px,5px)';s[1].style.opacity='0';s[2].style.transform='rotate(-45deg) translate(5px,-5px)';}
+  else{s.forEach(x=>{x.style.transform='';x.style.opacity='';})}
+});
+function closeDrawer(){open=false;drawer.classList.remove('open');burger.querySelectorAll('span').forEach(x=>{x.style.transform='';x.style.opacity='';})}
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});
+},{threshold:0.08,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.addEventListener('mousemove',e=>{
+  const x=(e.clientX/window.innerWidth-.5)*18;
+  const y=(e.clientY/window.innerHeight-.5)*18;
+  const o1=document.querySelector('.orb1');
+  const o2=document.querySelector('.orb2');
+  if(o1)o1.style.transform=`translate(${x}px,${y}px)`;
+  if(o2)o2.style.transform=`translate(${-x*.6}px,${-y*.6}px)`;
+});
+</script>
 </body>
 </html>
