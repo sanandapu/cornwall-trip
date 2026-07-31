@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Cornwall Bank Holiday 2025 · 10 People · 3 Nights</title>
+<title>Cornwall Bank Holiday 2026 · 10 People · Holifield Retreat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
@@ -86,7 +86,7 @@ a{color:inherit;text-decoration:none}
   letter-spacing:.06em;color:#fff;
   padding:0 2.5rem;
 }
-.ticker-item::before{content:'⛺';margin-right:.5rem;opacity:.8}
+.ticker-item::before{content:'🏡';margin-right:.5rem;opacity:.8}
 
 /* ══ NAV ══════════════════════════════════════════════════════ */
 nav{
@@ -620,6 +620,57 @@ footer::before{
   .big-stat-row{grid-template-columns:repeat(3,1fr)}
   .day-tag{width:56px;height:56px}
 }
+
+/* ══ TRAVELERS GRID ══════════════════════════════════════════ */
+.travelers-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:1.4rem;
+}
+.traveler-card{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:1.8rem;
+  text-align:center;
+  transition:border-color .3s,transform .35s var(--ease),box-shadow .35s;
+}
+.traveler-card:hover{
+  border-color:var(--ocean);
+  transform:translateY(-5px);
+  box-shadow:0 16px 40px var(--glow-o);
+}
+.traveler-avatar{
+  width:64px;height:64px;
+  border-radius:50%;
+  background:var(--bg3);
+  border:2px solid var(--border);
+  margin:0 auto 1rem;
+  display:grid;place-items:center;
+  font-size:1.8rem;
+  position:relative;
+}
+.traveler-avatar::after{
+  content:'';
+  position:absolute;inset:-4px;
+  border-radius:50%;
+  border:2px solid transparent;
+  background:linear-gradient(var(--bg2),var(--bg2)) padding-box,
+              linear-gradient(135deg,var(--ocean),var(--sand)) border-box;
+}
+.traveler-name{
+  font-family:var(--serif);
+  font-size:1.05rem;font-weight:700;
+  margin-bottom:.3rem;
+}
+.traveler-role{font-size:.78rem;color:var(--ocean);font-weight:500;letter-spacing:.05em}
+.couple-badge{
+  display:inline-block;margin-top:.7rem;
+  padding:.25rem .75rem;
+  background:var(--bg3);border-radius:100px;
+  font-size:.72rem;color:var(--muted);
+}
+
 </style>
 </head>
 <body>
@@ -627,46 +678,47 @@ footer::before{
 <!-- TICKER -->
 <div class="ticker-wrap">
   <div class="ticker-inner">
-    <span class="ticker-item">Leave Manchester 06:00 Friday — arrive Cornwall ~1:00 PM</span>
-    <span class="ticker-item">Budget: £200 per person · 10 people · 3 nights</span>
-    <span class="ticker-item">BOOK campsite immediately — Bank Holiday pitches sell out fast</span>
-    <span class="ticker-item">Sleeping bags are NOT optional — nights get cold in Cornwall</span>
-    <span class="ticker-item">Pack waterproof jackets — British weather is unpredictable</span>
-    <span class="ticker-item">Buy tents & chairs on Facebook Marketplace to save £200+</span>
-    <span class="ticker-item">Ksamil gets busy — sorry, wrong trip — Fistral Beach gets busy early!</span>
+    <span class="ticker-item">Leave Manchester 18:00 Friday 28 August — arrive Plymouth ~midnight</span>
+    <span class="ticker-item">Stay overnight at Plymouth (Nikhil's friend's house) — leave 08:00 Saturday</span>
+    <span class="ticker-item">Cottage: Holifield Retreat, Gweek, Helston TR12 6UJ — check in Saturday morning</span>
+    <span class="ticker-item">Budget: £200 per person · 10 people · cottage weekend</span>
+    <span class="ticker-item">Pack waterproof jackets — British weather is unpredictable even in August</span>
     <span class="ticker-item">Download offline maps before you leave Manchester</span>
-    <span class="ticker-item">Electric pitch = bring a long extension lead</span>
     <span class="ticker-item">St Ives parking fills before 9 AM — park at Lelant Saltings & train in</span>
     <span class="ticker-item">Land's End is free to walk — just pay for parking (~£7)</span>
     <span class="ticker-item">Padstow's Rick Stein fish & chips: arrive before noon</span>
-    <span class="ticker-item">Keep valuables locked in cars at all times at campsite</span>
+    <span class="ticker-item">Keep the cottage tidy throughout — check-out inspection Monday morning</span>
     <span class="ticker-item">Return Monday evening — estimated back in Manchester ~11:00 PM</span>
+    <span class="ticker-item">Fistral Beach gets busy early — arrive by 09:30</span>
+    <span class="ticker-item">Share live location on WhatsApp for the full journey</span>
+    <span class="ticker-item">Gweek is close to Helford River, Lizard Peninsula & Kynance Cove</span>
     <!-- duplicate for seamless loop -->
-    <span class="ticker-item">Leave Manchester 06:00 Friday — arrive Cornwall ~1:00 PM</span>
-    <span class="ticker-item">Budget: £200 per person · 10 people · 3 nights</span>
-    <span class="ticker-item">BOOK campsite immediately — Bank Holiday pitches sell out fast</span>
-    <span class="ticker-item">Sleeping bags are NOT optional — nights get cold in Cornwall</span>
-    <span class="ticker-item">Pack waterproof jackets — British weather is unpredictable</span>
-    <span class="ticker-item">Buy tents & chairs on Facebook Marketplace to save £200+</span>
+    <span class="ticker-item">Leave Manchester 18:00 Friday 28 August — arrive Plymouth ~midnight</span>
+    <span class="ticker-item">Stay overnight at Plymouth (Nikhil's friend's house) — leave 08:00 Saturday</span>
+    <span class="ticker-item">Cottage: Holifield Retreat, Gweek, Helston TR12 6UJ — check in Saturday morning</span>
+    <span class="ticker-item">Budget: £200 per person · 10 people · cottage weekend</span>
+    <span class="ticker-item">Pack waterproof jackets — British weather is unpredictable even in August</span>
     <span class="ticker-item">Download offline maps before you leave Manchester</span>
-    <span class="ticker-item">Electric pitch = bring a long extension lead</span>
     <span class="ticker-item">St Ives parking fills before 9 AM — park at Lelant Saltings & train in</span>
     <span class="ticker-item">Land's End is free to walk — just pay for parking (~£7)</span>
     <span class="ticker-item">Padstow's Rick Stein fish & chips: arrive before noon</span>
-    <span class="ticker-item">Keep valuables locked in cars at all times at campsite</span>
+    <span class="ticker-item">Keep the cottage tidy throughout — check-out inspection Monday morning</span>
     <span class="ticker-item">Return Monday evening — estimated back in Manchester ~11:00 PM</span>
+    <span class="ticker-item">Fistral Beach gets busy early — arrive by 09:30</span>
+    <span class="ticker-item">Share live location on WhatsApp for the full journey</span>
+    <span class="ticker-item">Gweek is close to Helford River, Lizard Peninsula & Kynance Cove</span>
   </div>
 </div>
 
 <!-- NAV -->
 <nav>
   <div class="nav-blur"></div>
-  <div class="nav-logo">⛺ Cornwall 2025</div>
+  <div class="nav-logo">🏡 Cornwall 2026</div>
   <ul class="nav-links">
     <li><a href="#itinerary">Itinerary</a></li>
     <li><a href="#places">Places</a></li>
-    <li><a href="#gear">Gear & Budget</a></li>
-    <li><a href="#pack">Pack List</a></li>
+    <li><a href="#travelers">The Crew</a></li>
+    <li><a href="#gear">What to Bring</a></li>
     <li><a href="#safety">Safety</a></li>
   </ul>
   <div class="nav-right">
@@ -681,8 +733,8 @@ footer::before{
 <div class="drawer" id="drawer">
   <a href="#itinerary" onclick="closeDrawer()">Itinerary</a>
   <a href="#places" onclick="closeDrawer()">Places</a>
-  <a href="#gear" onclick="closeDrawer()">Gear & Budget</a>
-  <a href="#pack" onclick="closeDrawer()">Pack List</a>
+  <a href="#travelers" onclick="closeDrawer()">The Crew</a>
+  <a href="#gear" onclick="closeDrawer()">What to Bring</a>
   <a href="#safety" onclick="closeDrawer()">Safety</a>
 </div>
 
@@ -698,22 +750,22 @@ footer::before{
 
   <div class="hero-content">
     <div class="hero-left">
-      <div class="hero-eyebrow">Late Summer Bank Holiday 2025</div>
+      <div class="hero-eyebrow">Late Summer Bank Holiday 2026</div>
       <h1 class="hero-h1">
         <span class="accent">Cornwall</span><br>
-        calls the<br>
+        cottage<br>
         <span class="accent2">crew</span>
       </h1>
-      <p class="hero-sub">Ten people. Two cars. Three nights under canvas on the finest stretch of British coastline. Fistral Beach, St Ives, Land's End — this is the Bank Holiday you'll still be talking about in December.</p>
+      <p class="hero-sub">Ten people. Two cars. One beautiful cottage in Gweek. Nikhil, Abhi, Palani, Somu, Srikar, Bindu, Rahul, Pavani, Meghana and Sam — this is the Bank Holiday you'll still be talking about in December.</p>
       <div class="hero-pills">
-        <div class="pill ocean">🏕️ Perranporth / Newquay base</div>
+        <div class="pill ocean">🏡 Holifield Retreat, Gweek</div>
         <div class="pill sand">💰 £200 per person</div>
         <div class="pill ocean">👥 10 people · 2 cars</div>
-        <div class="pill sand">3 nights camping</div>
+        <div class="pill sand">Fri 28 Aug – Mon 31 Aug</div>
       </div>
       <div class="hero-btns">
         <a href="#itinerary" class="btn btn-primary">View Full Plan →</a>
-        <a href="#gear" class="btn btn-ghost">Gear & Budget</a>
+        <a href="#travelers" class="btn btn-ghost">The Crew</a>
       </div>
     </div>
 
@@ -724,18 +776,23 @@ footer::before{
           <div class="route-row">
             <span>Manchester</span>
             <span class="route-arrow">→</span>
-            <span>M6 South</span>
+            <span>Plymouth overnight</span>
             <span class="route-arrow">→</span>
-            <span>A30</span>
+            <span>A30 / A394</span>
             <span class="route-arrow">→</span>
-            <span>Perranporth</span>
+            <span>Gweek</span>
           </div>
-          <div class="info-card-sub">~5.5 hrs · approx 320 miles each way</div>
+          <div class="info-card-sub">~5.5 hrs Manchester→Plymouth · then 1.5 hrs to Gweek</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">🏡 The Cottage</div>
+          <div class="info-card-value">Holifield Retreat</div>
+          <div class="info-card-sub">Holifield Farm, Bonallack Ln, Gweek, Helston TR12 6UJ</div>
         </div>
         <div class="info-card">
           <div class="info-card-label">⏰ Key Times</div>
-          <div class="info-card-value">Leave 06:00 Friday</div>
-          <div class="info-card-sub">Arrive campsite ~13:00 · Return Monday ~17:00 · Home ~23:00</div>
+          <div class="info-card-value">Leave 18:00 Friday 28 Aug</div>
+          <div class="info-card-sub">Plymouth overnight → Gweek 08:00 Sat · Return Mon ~17:00 · Home ~23:00</div>
         </div>
         <div class="big-stat-row">
           <div class="bstat"><div class="bstat-num">10</div><div class="bstat-lbl">People</div></div>
@@ -754,7 +811,7 @@ footer::before{
   <div class="s-head reveal">
     <div class="s-eye">Hour by hour</div>
     <h2 class="s-title">Full <em>itinerary</em></h2>
-    <p class="s-desc">From the 06:00 Friday departure through to rolling back into Manchester late Monday night — every stop, every timing, every detail.</p>
+    <p class="s-desc">From the 18:00 Friday departure through to rolling back into Manchester late Monday night — every stop, every timing, every detail.</p>
   </div>
 
   <!-- FRIDAY -->
@@ -765,71 +822,56 @@ footer::before{
         <span class="day-tag-name">Fri</span>
       </div>
       <div class="day-title-wrap">
-        <div class="day-date-pill">Friday · Late August Bank Holiday Weekend</div>
-        <div class="day-h3">The Drive Down & First Night</div>
-        <div class="day-vibe">Alarm clocks, motorway coffee, and the moment you see the sea</div>
+        <div class="day-date-pill">Friday 28 August 2026 · Evening Departure</div>
+        <div class="day-h3">Manchester → Plymouth Overnight</div>
+        <div class="day-vibe">Evening drive south — arrive at Nikhil's friend's place and get some rest</div>
       </div>
     </div>
     <div class="day-timeline">
       <div class="timeline-row">
-        <div class="t-time">05:00</div>
+        <div class="t-time">16:00</div>
         <div class="t-content">
-          <div class="t-label">Wake up & final checks</div>
-          <div class="t-desc">Pack the cars the night before. Morning: wallets, ID, phone chargers, sleeping bags. Grab breakfast at home — no time to stop early.</div>
+          <div class="t-label">Pack the cars & final checks</div>
+          <div class="t-desc">Both cars packed and ready by 16:00. Bags in boots, food and drinks for the journey sorted. Everyone confirmed their pickup point in the group chat the night before.</div>
         </div>
       </div>
       <div class="timeline-row">
-        <div class="t-time">06:00</div>
+        <div class="t-time">18:00</div>
         <div class="t-content">
           <div class="t-label">🚗 Leave Manchester — sharp</div>
-          <div class="t-desc">Two cars, 10 people. M6 South → M5 → A30. Beat the Bank Holiday traffic leaving early is the single best decision of the weekend. Share live location on WhatsApp throughout the drive.</div>
-          <span class="t-tag tag-cliff">🔑 Critical: 06:00 means 06:00</span>
+          <div class="t-desc">Two cars, 10 people. M6 South → M5 → A38 into Plymouth. Evening departure means lighter motorway traffic than a morning Bank Holiday start. Share live location on WhatsApp from the moment you leave.</div>
+          <span class="t-tag tag-cliff">🔑 18:00 means 18:00 — don't keep the cars waiting</span>
         </div>
       </div>
       <div class="timeline-row">
-        <div class="t-time">08:00</div>
+        <div class="t-time">19:30</div>
         <div class="t-content">
           <div class="t-label">First fuel & comfort stop</div>
-          <div class="t-desc">Stafford or Strensham services on M5. Fuel both cars, coffee, snacks. Swap drivers if needed. Keep it under 30 minutes.</div>
+          <div class="t-desc">Stafford or Strensham services on M5. Fuel both cars, grab food and coffee. Swap drivers if needed. Keep it under 25 minutes — you want to arrive Plymouth at a reasonable hour.</div>
         </div>
       </div>
       <div class="timeline-row">
-        <div class="t-time">11:00</div>
+        <div class="t-time">21:30</div>
         <div class="t-content">
-          <div class="t-label">Second stop — Exeter or Bodmin</div>
-          <div class="t-desc">Final stretch on A30 into Cornwall. You're nearly there. Good point to grab a quick lunch — pasties from a local bakery if you see one.</div>
-          <span class="t-tag tag-sand">🥐 Cornwall pasties start here</span>
+          <div class="t-label">Second stop — Exeter services</div>
+          <div class="t-desc">Final stretch on A38 down to Plymouth. Quick stop — fuel top-up, fresh air, check both cars are together. From Exeter it's around 45 minutes to Plymouth.</div>
+          <span class="t-tag tag-sand">Almost there — last 45 mins</span>
         </div>
       </div>
       <div class="timeline-row">
-        <div class="t-time">13:00</div>
+        <div class="t-time">23:00</div>
         <div class="t-content">
-          <div class="t-label">🏕️ Arrive campsite — Perranporth / Newquay area</div>
-          <div class="t-desc">Check in. Get your electric pitches. All 10 people pitch the two big tents together — it takes under an hour when everyone helps. Assign sleeping arrangements now to avoid confusion at midnight.</div>
-          <span class="t-tag tag-ocean">Recommended: Perran Sands or Trevellas Manor Farm</span>
+          <div class="t-label">🏠 Arrive Plymouth — Nikhil's friend's house</div>
+          <div class="t-desc">Overnight stay at Nikhil's friend's place in Plymouth. Be respectful — this is someone's home. Keep noise down, don't take over the kitchen, say thank you. Get a decent night's sleep — early start Saturday.</div>
+          <span class="t-tag tag-ocean">Big thank you to Nikhil's friend for hosting!</span>
         </div>
       </div>
       <div class="timeline-row">
-        <div class="t-time">15:00</div>
+        <div class="t-time">23:30</div>
         <div class="t-content">
-          <div class="t-label">🌊 Quick walk to Perranporth Beach</div>
-          <div class="t-desc">First Cornwall beach visit. 3-mile stretch of golden sand. Easy 15-minute walk from most Perranporth campsites. Blow off the motorway cobwebs.</div>
-          <span class="t-tag tag-ocean">One of Cornwall's finest beaches</span>
-        </div>
-      </div>
-      <div class="timeline-row">
-        <div class="t-time">17:30</div>
-        <div class="t-content">
-          <div class="t-label">BBQ setup & first evening</div>
-          <div class="t-desc">Light the BBQ. Cook together. Fold-out chairs, lanterns, music. This is the evening everyone remembers. Keep it relaxed — big days ahead tomorrow and Sunday.</div>
-          <span class="t-tag tag-grass">🍖 Classic first-night BBQ</span>
-        </div>
-      </div>
-      <div class="timeline-row">
-        <div class="t-time">21:00</div>
-        <div class="t-content">
-          <div class="t-label">Campfire / evening wind-down</div>
-          <div class="t-desc">Check campsite rules on open fires. Many allow fire pits. Charge phones on the electric pitch extension lead. Early night — 08:00 Saturday start.</div>
+          <div class="t-label">Settle in & sleep</div>
+          <div class="t-desc">Lights out by midnight ideally. Saturday is a full day — cottage arrival, exploring Gweek, Helford River walk, first proper group dinner at the cottage. You need the energy.</div>
+          <span class="t-tag tag-grass">🌙 Early night — 08:00 Saturday start</span>
         </div>
       </div>
     </div>
@@ -843,55 +885,72 @@ footer::before{
         <div class="day-tag-name">Sat</div>
       </div>
       <div class="day-title-wrap">
-        <div class="day-date-pill">Saturday · The Big Beach Day</div>
-        <div class="day-h3">Newquay, Fistral & Perranporth</div>
-        <div class="day-vibe">Cornwall's surf coast at its absolute best</div>
+        <div class="day-date-pill">Saturday 29 August · Arrive at Holifield & Explore</div>
+        <div class="day-h3">Plymouth → Gweek · Helford · Kynance Cove</div>
+        <div class="day-vibe">Arrive at the cottage, settle in, and discover the Lizard Peninsula</div>
       </div>
     </div>
     <div class="day-timeline">
       <div class="timeline-row">
+        <div class="t-time">07:30</div>
+        <div class="t-content">
+          <div class="t-label">Wake up — quick breakfast in Plymouth</div>
+          <div class="t-desc">Quick breakfast at the house — keep it simple, don't make a mess. Thank Nikhil's friend again. Cars loaded and ready to go by 07:50.</div>
+        </div>
+      </div>
+      <div class="timeline-row">
         <div class="t-time">08:00</div>
         <div class="t-content">
-          <div class="t-label">Camp breakfast together</div>
-          <div class="t-desc">Gas stove in action. Bacon, eggs, bread, tea, coffee. The group camp breakfast is a core memory — don't skip it for a café. Takes 30 minutes and costs pennies.</div>
+          <div class="t-label">🚗 Leave Plymouth — head to Gweek</div>
+          <div class="t-desc">A38 West → A390 → A394 → B3293 into Gweek. Roughly 1 hour 20 minutes. Beautiful drive through the Cornish countryside. Bodmin Moor on the way — stunning even from the car.</div>
+          <span class="t-tag tag-ocean">~1hr 20min · follow sat-nav for TR12 6UJ</span>
         </div>
       </div>
       <div class="timeline-row">
         <div class="t-time">09:30</div>
         <div class="t-content">
-          <div class="t-label">🏄 Drive to Fistral Beach, Newquay (15 min)</div>
-          <div class="t-desc">Cornwall's most famous surf beach. Arrive early before it gets busy. Walk the headland, watch the surfers, swim if the swell is manageable. Lifeguards on patrol in summer.</div>
-          <span class="t-tag tag-ocean">⚠ Swim between the flags — always</span>
+          <div class="t-label">🏡 Arrive Holifield Retreat, Gweek</div>
+          <div class="t-desc">Holifield Farm, Bonallack Lane, Gweek, Helston TR12 6UJ. Check in, explore the cottage, assign rooms, unpack. Put the kettle on. This is home for the next two nights — make it yours.</div>
+          <span class="t-tag tag-grass">🏡 Home for the weekend — first group brew!</span>
         </div>
       </div>
       <div class="timeline-row">
-        <div class="t-time">11:30</div>
+        <div class="t-time">11:00</div>
         <div class="t-content">
-          <div class="t-label">Explore Newquay town</div>
-          <div class="t-desc">Walk up into Newquay for lunch. Great fish & chip spots along the harbour. Grab ice cream on the way back. Browse the surf shops if that's your thing.</div>
-          <span class="t-tag tag-sand">🐟 Harbour Fish & Chips: worth it</span>
+          <div class="t-label">🦭 Gweek Seal Sanctuary (optional)</div>
+          <div class="t-desc">Gweek is home to the National Seal Sanctuary — one of the UK's leading marine animal rescue centres. 15 minute walk from the cottage. Great laugh as a group. Entry ~£17pp — book online in advance.</div>
+          <span class="t-tag tag-sand">Optional but brilliant — seals are always a hit</span>
         </div>
       </div>
       <div class="timeline-row">
-        <div class="t-time">14:30</div>
+        <div class="t-time">13:00</div>
         <div class="t-content">
-          <div class="t-label">Back to Perranporth Beach — afternoon session</div>
-          <div class="t-desc">Your home beach for the weekend. More relaxed than Fistral, spectacular at low tide when the sand stretches forever. Great for a long walk together at the water's edge.</div>
+          <div class="t-label">🌊 Helford River walk & village</div>
+          <div class="t-desc">Helford village is 10 minutes from the cottage — one of Cornwall's most beautiful tidal river villages. Walk the creek path, explore the woods, grab lunch at The Shipwright's Arms pub right on the water.</div>
+          <span class="t-tag tag-ocean">The Shipwright's Arms: food & drinks on the creek</span>
         </div>
       </div>
       <div class="timeline-row">
-        <div class="t-time">17:30</div>
+        <div class="t-time">15:30</div>
         <div class="t-content">
-          <div class="t-label">Return to camp — cook evening meal</div>
-          <div class="t-desc">Gas stove evening. Pasta, curries, or a second BBQ. Pick up supplies from the Co-op in Perranporth if needed. Low-key evening — save energy for Sunday.</div>
+          <div class="t-label">🏖️ Kynance Cove (30 min drive)</div>
+          <div class="t-desc">One of the most photographed beaches in Britain. Turquoise water, dramatic serpentine rock stacks, white sand, and National Trust clifftop walks. Arrive mid-afternoon when the morning crowds thin. Stunning group photo location.</div>
+          <span class="t-tag tag-sand">📸 Best photo of the whole trip — National Trust parking ~£5</span>
         </div>
       </div>
       <div class="timeline-row">
-        <div class="t-time">20:30</div>
+        <div class="t-time">18:30</div>
         <div class="t-content">
-          <div class="t-label">Optional: sunset walk on the cliff path</div>
-          <div class="t-desc">The SW Coast Path above Perranporth gives astonishing Atlantic sunset views. 30-minute easy walk from the beach car park. Torches in pockets for the walk back.</div>
-          <span class="t-tag tag-sand">🌅 Best sunset view of the whole trip</span>
+          <div class="t-label">🍳 Back to cottage — cook first group dinner</div>
+          <div class="t-desc">Everyone cooks together at the cottage. Pick up supplies from the Co-op in Helston (10 min drive) on the way back from Kynance. First proper cottage dinner — the best kind. Music on, everyone around the table.</div>
+          <span class="t-tag tag-grass">🛒 Helston Co-op: stock up on the way back</span>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="t-time">21:00</div>
+        <div class="t-content">
+          <div class="t-label">Evening at the cottage</div>
+          <div class="t-desc">Games, music, drinks, laughs. This is what the trip is about. If the cottage has outdoor space, make the most of it on a warm August evening. Patio drinks with 10 people and a Cornish sky.</div>
         </div>
       </div>
     </div>
@@ -905,7 +964,7 @@ footer::before{
         <div class="day-tag-name">Sun</div>
       </div>
       <div class="day-title-wrap">
-        <div class="day-date-pill">Sunday · The Iconic Spots Day</div>
+        <div class="day-date-pill">Sunday 30 August · The Iconic Spots Day</div>
         <div class="day-h3">St Ives → Land's End → Minack Theatre</div>
         <div class="day-vibe">The postcard version of Cornwall — every single mile of it</div>
       </div>
@@ -914,8 +973,8 @@ footer::before{
       <div class="timeline-row">
         <div class="t-time">07:30</div>
         <div class="t-content">
-          <div class="t-label">Early start — quick breakfast & go</div>
-          <div class="t-desc">Sunday needs an early start. St Ives in summer gets congested by 09:30. Quick breakfast at camp, packed lunches made the night before.</div>
+          <div class="t-label">Early start — quick cottage breakfast & go</div>
+          <div class="t-desc">Sunday needs an early start. St Ives in summer gets congested by 09:30. Quick group breakfast at the cottage — toast, cereal, coffee. Packed lunches made the night before if possible.</div>
           <span class="t-tag tag-cliff">⏰ Earlybird rule applies today</span>
         </div>
       </div>
@@ -923,47 +982,54 @@ footer::before{
         <div class="t-time">08:15</div>
         <div class="t-content">
           <div class="t-label">🚂 Drive to Lelant Saltings — park & train to St Ives</div>
-          <div class="t-desc">DO NOT drive into St Ives. Park at Lelant Saltings (free or cheap), take the stunning coastal branch line into St Ives (10 min, views across Carbis Bay). Much easier for a group of 10.</div>
-          <span class="t-tag tag-sand">Pro tip: train is half the experience</span>
+          <div class="t-desc">DO NOT drive into St Ives with two cars. Park at Lelant Saltings, take the stunning coastal branch line into St Ives (10 minutes, views across Carbis Bay). Far easier for a group of 10 than fighting for parking.</div>
+          <span class="t-tag tag-sand">Pro tip: the train journey is half the experience</span>
         </div>
       </div>
       <div class="timeline-row">
         <div class="t-time">09:00</div>
         <div class="t-content">
-          <div class="t-label">🎨 St Ives — 2 hours</div>
-          <div class="t-desc">Wander the cobbled streets before the crowds arrive. Porthmeor Beach for photos, the Tate St Ives building on the seafront, the old harbour with fishing boats. Cornish pasty from a proper bakery here.</div>
+          <div class="t-label">🎨 St Ives — 2.5 hours</div>
+          <div class="t-desc">Wander the cobbled streets before the crowds arrive. Porthmeor Beach for photos, the Tate St Ives building on the seafront, the old harbour with fishing boats. Cornish pasty from a proper bakery here — non-negotiable.</div>
           <span class="t-tag tag-ocean">Most photogenic town in Cornwall</span>
         </div>
       </div>
       <div class="timeline-row">
-        <div class="t-time">11:30</div>
+        <div class="t-time">12:00</div>
         <div class="t-content">
           <div class="t-label">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Drive to Land's End (45 min)</div>
-          <div class="t-desc">The tip of Britain. Walk out to the actual headland — no ticket needed, just park (~£7 per car). The visitor centre is avoidable. The cliffs and Atlantic views are free and spectacular. Iconic group photo here.</div>
-          <span class="t-tag tag-grass">📸 Best group photo of the trip</span>
+          <div class="t-desc">The tip of Britain. Walk out to the actual headland — no ticket needed, just pay parking (~£7 per car). The visitor centre is avoidable. The cliffs and Atlantic views are free and spectacular. The iconic group photo location.</div>
+          <span class="t-tag tag-grass">📸 Best group photo of the trip — all 10 of you</span>
         </div>
       </div>
       <div class="timeline-row">
-        <div class="t-time">13:30</div>
+        <div class="t-time">14:00</div>
         <div class="t-content">
           <div class="t-label">🎭 Minack Theatre (20 min from Land's End)</div>
-          <div class="t-desc">The most dramatic theatre in Britain — carved into a clifftop above Porthcurno beach. Even without a show, the terraced garden/theatre is open to visitors. Staggering views. Spend 45–60 minutes here.</div>
-          <span class="t-tag tag-sand">⚠ Check performance schedule — may need booking</span>
+          <div class="t-desc">The most dramatic theatre in Britain — carved into a clifftop above Porthcurno beach. Open to visitors even without a performance. Terraced granite seating, Cornish gardens, staggering Atlantic views. Spend an hour here.</div>
+          <span class="t-tag tag-sand">Entry ~£6pp · Check if a show is on — bucket list experience</span>
         </div>
       </div>
       <div class="timeline-row">
-        <div class="t-time">15:30</div>
+        <div class="t-time">16:00</div>
         <div class="t-content">
-          <div class="t-label">Drive back to camp via Penzance</div>
-          <div class="t-desc">Quick stop in Penzance or Hayle for supplies. Evening back at camp — cook, relax, share photos from the day. Last full night on site.</div>
+          <div class="t-label">🏖️ Porthcurno Beach (directly below Minack)</div>
+          <div class="t-desc">White sand, clear turquoise water — one of the finest beaches in Cornwall and it's right below the theatre. Worth the short walk down. A swim here on a warm August afternoon is something special.</div>
         </div>
       </div>
       <div class="timeline-row">
-        <div class="t-time">19:00</div>
+        <div class="t-time">18:00</div>
         <div class="t-content">
-          <div class="t-label">Final camp dinner & evening together</div>
-          <div class="t-desc">The last proper group evening. Make it count. Good food, good company, lanterns lit. Pack as much as you can tonight to ease the Monday morning rush.</div>
-          <span class="t-tag tag-grass">🌟 Start packing non-essentials tonight</span>
+          <div class="t-label">Drive back to Holifield via Penzance</div>
+          <div class="t-desc">Back to the cottage for the last full evening. Stop at a supermarket in Penzance or Helston for supplies. Cottage dinner again — everyone contributes, keep it easy. Last full night together.</div>
+        </div>
+      </div>
+      <div class="timeline-row">
+        <div class="t-time">20:00</div>
+        <div class="t-content">
+          <div class="t-label">Final cottage evening together</div>
+          <div class="t-desc">The last proper group evening. Make it count. Good food, good people, good memories. Start packing non-essentials tonight to ease Monday morning. Cottage needs to be tidy for checkout.</div>
+          <span class="t-tag tag-grass">🌟 Start packing tonight — easy Monday morning</span>
         </div>
       </div>
     </div>
@@ -977,57 +1043,57 @@ footer::before{
         <div class="day-tag-name">Mon</div>
       </div>
       <div class="day-title-wrap">
-        <div class="day-date-pill">Monday · Bank Holiday · Final Day</div>
-        <div class="day-h3">Tintagel, Padstow & Home</div>
-        <div class="day-vibe">One last adventure before the long drive back north</div>
+        <div class="day-date-pill">Monday 31 August · Bank Holiday · Final Day</div>
+        <div class="day-h3">Fistral Beach · Padstow · Drive Home</div>
+        <div class="day-vibe">One last taste of Cornwall before the long drive back north</div>
       </div>
     </div>
     <div class="day-timeline">
       <div class="timeline-row">
-        <div class="t-time">08:00</div>
+        <div class="t-time">08:30</div>
         <div class="t-content">
-          <div class="t-label">Strike camp — everyone helps</div>
-          <div class="t-desc">Check-out is usually 10:00–11:00. All 10 people take down both tents together — it takes about 1 hour. Cars packed, pitch left clean. Leave site no later than 10:30.</div>
-          <span class="t-tag tag-cliff">⚠ Leave the pitch spotless — campsite rules</span>
+          <div class="t-label">Cottage checkout — everyone helps</div>
+          <div class="t-desc">Checkout is usually 10:00–11:00. Clean the cottage properly — wash dishes, strip beds if required, wipe surfaces, bag all rubbish. Leave it exactly as you found it. Cars packed and out by 10:30.</div>
+          <span class="t-tag tag-cliff">⚠ Leave it spotless — deposit depends on it</span>
         </div>
       </div>
       <div class="timeline-row">
         <div class="t-time">10:30</div>
         <div class="t-content">
-          <div class="t-label">🏰 Drive to Tintagel Castle (50 min)</div>
-          <div class="t-desc">Legendary clifftop castle ruin — birthplace of Arthurian legend. Spectacular coastal setting. English Heritage site: entry ~£15 per adult (book online in advance to skip queues). The new bridge across the gorge is stunning.</div>
-          <span class="t-tag tag-ocean">Book Tintagel tickets online beforehand</span>
+          <div class="t-label">🏄 Drive to Fistral Beach, Newquay (45 min)</div>
+          <div class="t-desc">Cornwall's most famous surf beach. Rolling Atlantic swells, wide sandy bay, lifeguards on patrol. Arrive before 11:00 to get decent parking. Last big beach moment of the trip — swim, walk the headland, soak it in.</div>
+          <span class="t-tag tag-ocean">⚠ Swim between the red & yellow flags — always</span>
         </div>
       </div>
       <div class="timeline-row">
         <div class="t-time">13:00</div>
         <div class="t-content">
-          <div class="t-label">🦞 Drive to Padstow (45 min)</div>
-          <div class="t-desc">Cornwall's most famous foodie harbour town. Rick Stein fish & chips on the quay is the classic move. The harbour is beautiful — walk it, eat on a bench, watch the boats. Last proper Cornish meal.</div>
-          <span class="t-tag tag-sand">🐟 Rick Stein Takeaway: queue early, worth it</span>
+          <div class="t-label">🦞 Drive to Padstow (35 min from Newquay)</div>
+          <div class="t-desc">Cornwall's most celebrated foodie harbour town. Rick Stein fish & chips on the quay is the classic move. The harbour is beautiful — walk it, eat on a bench, watch the boats. Your last proper Cornish meal.</div>
+          <span class="t-tag tag-sand">🐟 Rick Stein Takeaway: queue early, worth every minute</span>
         </div>
       </div>
       <div class="timeline-row">
         <div class="t-time">15:00</div>
         <div class="t-content">
-          <div class="t-label">⛽ Fuel up & begin the drive home</div>
-          <div class="t-desc">Fuel both cars before leaving Cornwall — petrol gets more expensive on the motorway. A30 → M5 → M6. Bank Holiday traffic northbound can be heavy after 16:00. Leave on time.</div>
-          <span class="t-tag tag-cliff">Share live location from here to Manchester</span>
+          <div class="t-label">⛽ Fuel up — begin the drive home</div>
+          <div class="t-desc">Fuel both cars before leaving Cornwall. A30 → M5 → M6 North. Bank Holiday traffic northbound can be heavy after 15:00 — leave on time. Share live location from here all the way to Manchester.</div>
+          <span class="t-tag tag-cliff">Share live location — keep the group updated</span>
         </div>
       </div>
       <div class="timeline-row">
         <div class="t-time">17:30</div>
         <div class="t-content">
           <div class="t-label">Motorway stop — Exeter or Taunton</div>
-          <div class="t-desc">Fuel, coffee, food for the remaining 3+ hours. M5/M6 can be slow on Bank Holiday Mondays after 17:00. Stay patient, keep everyone updated via group chat.</div>
+          <div class="t-desc">Fuel, coffee, stretch. M5 northbound can be slow on Bank Holiday Mondays from 17:00. Stay patient, music on, keep everyone updated via group chat. Two more hours after this.</div>
         </div>
       </div>
       <div class="timeline-row">
         <div class="t-time">23:00</div>
         <div class="t-content">
           <div class="t-label">🏠 Back in Manchester</div>
-          <div class="t-desc">Estimated arrival ~23:00 depending on traffic. Drop everyone off. Gear can be sorted the next day. You've done it — a proper Bank Holiday camping trip to Cornwall and back.</div>
-          <span class="t-tag tag-grass">✓ Trip complete</span>
+          <div class="t-desc">Estimated arrival ~23:00 depending on Bank Holiday traffic. Drop everyone off. You've done it — a proper group trip to Cornwall, Gweek, St Ives, Land's End, and back. Already planning the next one.</div>
+          <span class="t-tag tag-grass">✓ Trip complete — what a weekend</span>
         </div>
       </div>
     </div>
@@ -1041,246 +1107,177 @@ footer::before{
   <div class="s-head reveal">
     <div class="s-eye">The highlights</div>
     <h2 class="s-title">Must-visit <em>places</em></h2>
-    <p class="s-desc">Nine of Cornwall's finest — beaches, castles, cliffs and harbour towns, all within reach of your Perranporth base.</p>
+    <p class="s-desc">Nine of Cornwall's finest — all within reach of Holifield Retreat in Gweek. The Lizard Peninsula is one of the most beautiful corners of Britain.</p>
   </div>
 
   <div class="places-grid">
     <div class="place-card reveal d1">
       <div class="place-num">01</div>
-      <div class="place-icon">🏄</div>
-      <div class="place-name">Fistral Beach</div>
-      <div class="place-type"><span class="t-tag tag-ocean">Saturday morning</span></div>
-      <div class="place-desc">Cornwall's most famous surf beach. Rolling Atlantic swells, a wide sandy bay, lifeguards on patrol. Great for swimming, bodyboarding or just watching the surfers do their thing from the headland.</div>
-      <div class="place-tip"><strong>Tip:</strong> Arrive by 09:30 or parking becomes a battle. Swim between the flags — the rip currents here are real.</div>
+      <div class="place-icon">🏡</div>
+      <div class="place-name">Holifield Retreat</div>
+      <div class="place-type"><span class="t-tag tag-grass">Your base</span></div>
+      <div class="place-desc">Holifield Farm, Bonallack Lane, Gweek, Helston TR12 6UJ. A rural retreat tucked into the Cornish countryside near the Helford River. Gweek village is minutes away, the Lizard Peninsula on your doorstep.</div>
+      <div class="place-tip"><strong>Tip:</strong> Sat-nav TR12 6UJ. Bonallack Lane is a narrow country lane — slow down and watch for passing places. Don't rush in with two big cars side by side.</div>
     </div>
     <div class="place-card reveal d2">
       <div class="place-num">02</div>
-      <div class="place-icon">🌊</div>
-      <div class="place-name">Perranporth Beach</div>
-      <div class="place-type"><span class="t-tag tag-sand">Your home beach</span></div>
-      <div class="place-desc">Three miles of golden sand backed by dunes. Likely walking distance from your campsite. Quieter than Fistral, just as beautiful. Spectacular at low tide when the sand feels endless.</div>
-      <div class="place-tip"><strong>Tip:</strong> Walk north at low tide to the Chapel Rock — great photo spot. The Watering Hole pub is literally on the beach.</div>
+      <div class="place-icon">🦭</div>
+      <div class="place-name">Gweek Seal Sanctuary</div>
+      <div class="place-type"><span class="t-tag tag-ocean">Saturday morning</span></div>
+      <div class="place-desc">The National Seal Sanctuary is right in Gweek — a short walk from the cottage. The UK's leading marine animal rescue centre. Grey and common seals, sea lions, otters. Genuinely brilliant for a group of any age.</div>
+      <div class="place-tip"><strong>Tip:</strong> Entry ~£17pp — book online to save queuing. Feeding times are the best bit. Allow 2 hours to see everything properly.</div>
     </div>
     <div class="place-card reveal d3">
       <div class="place-num">03</div>
-      <div class="place-icon">🎨</div>
-      <div class="place-name">St Ives</div>
-      <div class="place-type"><span class="t-tag tag-ocean">Sunday 09:00–11:30</span></div>
-      <div class="place-desc">The most beautiful town in Cornwall. Cobbled lanes, whitewashed cottages, turquoise water in the harbour, world-class galleries. Porthmeor Beach on the north side is a gem. Come early, it transforms by midday.</div>
-      <div class="place-tip"><strong>Tip:</strong> Park at Lelant Saltings and take the coastal branch line — easier with 10 people and the train is half the experience.</div>
+      <div class="place-icon">🌊</div>
+      <div class="place-name">Kynance Cove</div>
+      <div class="place-type"><span class="t-tag tag-sand">Saturday afternoon</span></div>
+      <div class="place-desc">One of the most photographed places in Britain. Serpentine rock stacks, turquoise water and white sand on the Lizard Peninsula. Part of the National Trust estate. Worth every minute of the drive down the cliff path.</div>
+      <div class="place-tip"><strong>Tip:</strong> National Trust car park ~£5. Access to the beach is tide-dependent — check tide times before you go. Best visited 2 hours either side of low tide.</div>
     </div>
     <div class="place-card reveal d1">
       <div class="place-num">04</div>
-      <div class="place-icon">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
-      <div class="place-name">Land's End</div>
-      <div class="place-type"><span class="t-tag tag-grass">Sunday 12:00–13:30</span></div>
-      <div class="place-desc">The most south-westerly point of mainland Britain. Rugged granite cliffs dropping into the Atlantic. The visitor centre is skippable — the free walk out to the headland is not. One of those places that genuinely moves you.</div>
-      <div class="place-tip"><strong>Tip:</strong> Parking ~£7 per car. Walk past the commercial stuff to the actual point. Best group photo of the whole trip.</div>
+      <div class="place-icon">⚓</div>
+      <div class="place-name">Helford Village</div>
+      <div class="place-type"><span class="t-tag tag-ocean">Saturday lunch</span></div>
+      <div class="place-desc">One of the most beautiful tidal river villages in Cornwall — thatched cottages, a wooded creek and The Shipwright's Arms pub right on the water. 10 minutes from the cottage. Feels like time has stood still here.</div>
+      <div class="place-tip"><strong>Tip:</strong> The Shipwright's Arms does proper pub food and local ales by the creek. Perfect lunch spot. Small car park — go early or walk the footpath from Gweek.</div>
     </div>
     <div class="place-card reveal d2">
       <div class="place-num">05</div>
-      <div class="place-icon">🎭</div>
-      <div class="place-name">Minack Theatre</div>
-      <div class="place-type"><span class="t-tag tag-sand">Sunday 13:30–15:00</span></div>
-      <div class="place-desc">A theatre carved into a clifftop above Porthcurno. Terraced granite seating, a stage that overlooks the Atlantic. Even on a non-performance day the gardens are open and the views are extraordinary.</div>
-      <div class="place-tip"><strong>Tip:</strong> Entry ~£6 per person. Check if a performance is on — seeing a show here is a bucket-list experience. Book well ahead if so.</div>
+      <div class="place-icon">🎨</div>
+      <div class="place-name">St Ives</div>
+      <div class="place-type"><span class="t-tag tag-sand">Sunday 09:00–12:00</span></div>
+      <div class="place-desc">The most beautiful town in Cornwall. Cobbled lanes, whitewashed cottages, turquoise water in the harbour, world-class galleries. Porthmeor Beach on the north side is spectacular. Come early — it transforms by midday.</div>
+      <div class="place-tip"><strong>Tip:</strong> Park at Lelant Saltings and take the coastal branch line. Easier with 10 people and the train ride across the bay is genuinely lovely.</div>
     </div>
     <div class="place-card reveal d3">
       <div class="place-num">06</div>
-      <div class="place-icon">🏰</div>
-      <div class="place-name">Tintagel Castle</div>
-      <div class="place-type"><span class="t-tag tag-cliff">Monday 10:30–12:30</span></div>
-      <div class="place-desc">Clifftop castle ruins wrapped in Arthurian legend. English Heritage site perched on a dramatic headland. The new footbridge suspended between the mainland and the island castle is a genuinely thrilling walk.</div>
-      <div class="place-tip"><strong>Tip:</strong> Book online in advance (~£15pp). Bring a waterproof — it's exposed up there and the wind off the sea hits hard.</div>
+      <div class="place-icon">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+      <div class="place-name">Land's End</div>
+      <div class="place-type"><span class="t-tag tag-grass">Sunday 12:00–14:00</span></div>
+      <div class="place-desc">The most south-westerly point of mainland Britain. Rugged granite cliffs dropping into the Atlantic. Skip the visitor centre, walk straight to the headland — free and staggering. The group photo spot of the entire trip.</div>
+      <div class="place-tip"><strong>Tip:</strong> Parking ~£7 per car. Walk past all the commercial stuff to the actual point. Wind can be extreme — bring a layer even in August.</div>
     </div>
     <div class="place-card reveal d1">
       <div class="place-num">07</div>
-      <div class="place-icon">🦞</div>
-      <div class="place-name">Padstow</div>
-      <div class="place-type"><span class="t-tag tag-sand">Monday lunch</span></div>
-      <div class="place-desc">Cornwall's most celebrated foodie town on the Camel Estuary. Rick Stein fish & chips on the quay is the pilgrimage. Beautiful working harbour, great bakeries, coastal walk across to Rock via the ferry.</div>
-      <div class="place-tip"><strong>Tip:</strong> Queue at Rick Stein Takeaway early — it gets long by 12:30. Eat on a bench by the water with the boats. Perfect send-off meal.</div>
+      <div class="place-icon">🎭</div>
+      <div class="place-name">Minack Theatre</div>
+      <div class="place-type"><span class="t-tag tag-cliff">Sunday 14:00–15:30</span></div>
+      <div class="place-desc">A theatre carved into a granite clifftop above Porthcurno. Terraced stone seating, a stage overlooking the Atlantic. Open to visitors on non-performance days. One of the most extraordinary places in Britain.</div>
+      <div class="place-tip"><strong>Tip:</strong> Entry ~£6pp. Check if a performance is on — seeing a show here is a bucket-list experience. Book months ahead if so.</div>
     </div>
     <div class="place-card reveal d2">
       <div class="place-num">08</div>
-      <div class="place-icon">💡</div>
-      <div class="place-name">Godrevy Lighthouse</div>
-      <div class="place-type"><span class="t-tag tag-ocean">Optional — Saturday PM</span></div>
-      <div class="place-desc">The lighthouse that inspired Virginia Woolf's To the Lighthouse. Stunning headland walk with views of St Ives Bay and, if you're lucky, grey seals on the rocks below. National Trust car park — free with membership.</div>
-      <div class="place-tip"><strong>Tip:</strong> Easy 2-mile coastal walk. Seals are regularly spotted on the rocks in summer. Worth the detour if you have time Saturday.</div>
+      <div class="place-icon">🏄</div>
+      <div class="place-name">Fistral Beach</div>
+      <div class="place-type"><span class="t-tag tag-ocean">Monday morning</span></div>
+      <div class="place-desc">Cornwall's most famous surf beach. Rolling Atlantic swells, a wide sandy bay, lifeguards on patrol. Your last proper beach of the trip before the drive home. Great for a final swim, bodyboard session or just sitting watching the waves.</div>
+      <div class="place-tip"><strong>Tip:</strong> Arrive by 10:30 before the Bank Holiday crowds arrive. Swim between the flags — rip currents at Fistral are real and strong.</div>
     </div>
     <div class="place-card reveal d3">
       <div class="place-num">09</div>
-      <div class="place-icon">🌿</div>
-      <div class="place-name">Eden Project</div>
-      <div class="place-type"><span class="t-tag tag-grass">Optional if time allows</span></div>
-      <div class="place-desc">The world's largest indoor rainforest in a former clay quarry. Massive bio-domes housing tropical and Mediterranean environments. A full half-day at minimum. Great if rain washes out a beach plan.</div>
-      <div class="place-tip"><strong>Tip:</strong> Book online for discounted entry (~£25–30pp). 25 minutes from Perranporth. Best wet-weather backup plan you'll ever have.</div>
+      <div class="place-icon">🦞</div>
+      <div class="place-name">Padstow</div>
+      <div class="place-type"><span class="t-tag tag-sand">Monday lunch</span></div>
+      <div class="place-desc">Cornwall's most celebrated foodie harbour town on the Camel Estuary. Rick Stein fish & chips on the quay is the pilgrimage. Beautiful working harbour, great bakeries, brilliant send-off meal before the drive back north.</div>
+      <div class="place-tip"><strong>Tip:</strong> Queue at Rick Stein Takeaway early — it builds fast by 12:30. Eat on a bench by the water with the boats. Perfect final memory of Cornwall.</div>
     </div>
   </div>
 </div>
 
 <hr class="rule"/>
 
-<!-- GEAR & BUDGET -->
+<!-- TRAVELERS -->
+<div class="section" id="travelers">
+  <div class="s-head reveal">
+    <div class="s-eye">The crew</div>
+    <h2 class="s-title">Meet the <em>ten</em></h2>
+    <p class="s-desc">Ten people, one cottage, three nights, and a lot of memories to make.</p>
+  </div>
+
+  <div class="travelers-grid">
+    <div class="traveler-card reveal d1">
+      <div class="traveler-avatar">👨</div>
+      <div class="traveler-name">Nikhil Juluri</div>
+      <div class="traveler-role">Trip Connector · Plymouth Link</div>
+      <div class="couple-badge">🔑 Arranged the overnight stop</div>
+    </div>
+    <div class="traveler-card reveal d2">
+      <div class="traveler-avatar">👨</div>
+      <div class="traveler-name">Abhi</div>
+      <div class="traveler-role">Adventure Enthusiast</div>
+      <div class="couple-badge">⛵ Always up for anything</div>
+    </div>
+    <div class="traveler-card reveal d3">
+      <div class="traveler-avatar">👨</div>
+      <div class="traveler-name">Palani</div>
+      <div class="traveler-role">Explorer & Wanderer</div>
+      <div class="couple-badge">🌊 Here for the coastline</div>
+    </div>
+    <div class="traveler-card reveal d4">
+      <div class="traveler-avatar">👨</div>
+      <div class="traveler-name">Somu</div>
+      <div class="traveler-role">Good Vibes Only</div>
+      <div class="couple-badge">🎶 Playlist curator</div>
+    </div>
+    <div class="traveler-card reveal d1">
+      <div class="traveler-avatar">👨</div>
+      <div class="traveler-name">Srikar</div>
+      <div class="traveler-role">Road Trip Veteran</div>
+      <div class="couple-badge">🚗 Ready for the miles</div>
+    </div>
+    <div class="traveler-card reveal d2">
+      <div class="traveler-avatar">👩</div>
+      <div class="traveler-name">Bindu</div>
+      <div class="traveler-role">Moment Chaser</div>
+      <div class="couple-badge">📸 Chief photographer</div>
+    </div>
+    <div class="traveler-card reveal d3">
+      <div class="traveler-avatar">👨</div>
+      <div class="traveler-name">Rahul</div>
+      <div class="traveler-role">Food Enthusiast</div>
+      <div class="couple-badge">🍟 First in the Rick Stein queue</div>
+    </div>
+    <div class="traveler-card reveal d4">
+      <div class="traveler-avatar">👩</div>
+      <div class="traveler-name">Pavani</div>
+      <div class="traveler-role">Travel Lover</div>
+      <div class="couple-badge">🌅 Here for the sunsets</div>
+    </div>
+    <div class="traveler-card reveal d1">
+      <div class="traveler-avatar">👩</div>
+      <div class="traveler-name">Meghana</div>
+      <div class="traveler-role">Memory Maker</div>
+      <div class="couple-badge">💫 Living for the moments</div>
+    </div>
+    <div class="traveler-card reveal d2">
+      <div class="traveler-avatar">👨</div>
+      <div class="traveler-name">Sam</div>
+      <div class="traveler-role">Up for Everything</div>
+      <div class="couple-badge">🏖️ Last one out of the sea</div>
+    </div>
+  </div>
+</div>
+
+<hr class="rule"/>
+
+<!-- WHAT TO BRING -->
 <div class="section" id="gear">
   <div class="s-head reveal">
-    <div class="s-eye">What you need & what it costs</div>
-    <h2 class="s-title">Gear & <em>budget</em></h2>
-    <p class="s-desc">First-time camping for 10 — most kit bought second-hand, a few items new. One clean total that stays inside £1,000 for the group.</p>
-  </div>
-
-  <div class="budget-grid">
-    <div class="budget-card reveal d1">
-      <div class="budget-icon">⛺</div>
-      <div class="budget-title">Shelter</div>
-      <div class="budget-range">£100–£200</div>
-      <ul class="budget-items">
-        <li>2 × 6-person family tents (used)</li>
-        <li>Spare guy ropes & tent pegs</li>
-        <li>Tent mallet</li>
-      </ul>
-      <div class="budget-where"><strong>📱 Facebook Marketplace</strong> — search locally, collect in Manchester</div>
-    </div>
-    <div class="budget-card reveal d2">
-      <div class="budget-icon">😴</div>
-      <div class="budget-title">Sleeping</div>
-      <div class="budget-range">£80–£150</div>
-      <ul class="budget-items">
-        <li>10 × single airbeds (pump included)</li>
-        <li>10 × sleeping bags (don't skip these)</li>
-        <li>10 × pillows or pillow cases</li>
-      </ul>
-      <div class="budget-where"><strong>📱 Facebook Marketplace</strong> — airbeds · <strong>🛒 Buy new</strong> sleeping bags</div>
-    </div>
-    <div class="budget-card reveal d3">
-      <div class="budget-icon">🍳</div>
-      <div class="budget-title">Cooking</div>
-      <div class="budget-range">£45–£60</div>
-      <ul class="budget-items">
-        <li>2-burner gas camp stove</li>
-        <li>2 × gas canisters</li>
-        <li>Pots, pans, utensils</li>
-        <li>Washing-up bowl & soap</li>
-      </ul>
-      <div class="budget-where"><strong>🛒 Buy new</strong> — gas stove & canisters; rest from Marketplace</div>
-    </div>
-    <div class="budget-card reveal d4">
-      <div class="budget-icon">🔥</div>
-      <div class="budget-title">BBQ</div>
-      <div class="budget-range">£30–£40</div>
-      <ul class="budget-items">
-        <li>1 × portable charcoal BBQ</li>
-        <li>Charcoal bag (3 kg minimum)</li>
-        <li>Firelighters & long matches</li>
-        <li>BBQ tongs & grill brush</li>
-      </ul>
-      <div class="budget-where"><strong>🛒 Buy new</strong> — Argos or Asda, simple disposable or budget grill</div>
-    </div>
-    <div class="budget-card reveal d1">
-      <div class="budget-icon">🪑</div>
-      <div class="budget-title">Seating & Lighting</div>
-      <div class="budget-range">£90–£140</div>
-      <ul class="budget-items">
-        <li>10 × folding camping chairs</li>
-        <li>1–2 folding tables</li>
-        <li>4 × LED camping lanterns</li>
-        <li>Head torches (one per person)</li>
-      </ul>
-      <div class="budget-where"><strong>📱 Facebook Marketplace</strong> — chairs & tables; <strong>🛒 new</strong> lanterns</div>
-    </div>
-    <div class="budget-card reveal d2">
-      <div class="budget-icon">📦</div>
-      <div class="budget-title">Other Essentials</div>
-      <div class="budget-range">£65–£85</div>
-      <ul class="budget-items">
-        <li>Cool box (ice drinks all weekend)</li>
-        <li>Power banks × 2–3</li>
-        <li>Long extension lead (electric pitch)</li>
-        <li>Bin bags, toilet roll, first aid kit</li>
-      </ul>
-      <div class="budget-where"><strong>📱 Marketplace</strong> cool box · <strong>🛒 new</strong> power banks & extension lead</div>
-    </div>
-    <div class="budget-card reveal d3">
-      <div class="budget-icon">🏕️</div>
-      <div class="budget-title">Campsite (2 pitches × 3 nights)</div>
-      <div class="budget-range">£180–£300</div>
-      <ul class="budget-items">
-        <li>2 × electric pitches (10A minimum)</li>
-        <li>3 nights Friday–Monday</li>
-        <li>Bank Holiday premium may apply</li>
-        <li>Book immediately — these sell out!</li>
-      </ul>
-      <div class="budget-where"><strong>⚡ Book online now</strong> — Perran Sands, Trevellas Manor Farm, or Hendra Holiday Park</div>
-    </div>
-
-    <!-- Total Banner -->
-    <div class="budget-total reveal">
-      <div class="btot-item">
-        <div class="btot-val">£590–£975</div>
-        <div class="btot-lbl">Total group cost</div>
-      </div>
-      <div class="btot-item">
-        <div class="btot-val">£59–£97</div>
-        <div class="btot-lbl">Per person (gear)</div>
-      </div>
-      <div class="btot-item">
-        <div class="btot-val">£200</div>
-        <div class="btot-lbl">Budget per person</div>
-      </div>
-      <div class="btot-item">
-        <div class="btot-val">£100+</div>
-        <div class="btot-lbl">Spending money left</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Marketplace split -->
-  <div class="marketplace-split reveal">
-    <div class="market-box">
-      <div class="market-label fb">📱 Buy on Facebook Marketplace</div>
-      <ul class="market-list fb">
-        <li>Family tents (6-person)</li>
-        <li>Camping chairs (all 10)</li>
-        <li>Cool box</li>
-        <li>Folding tables</li>
-        <li>Airbeds</li>
-      </ul>
-    </div>
-    <div class="market-box">
-      <div class="market-label new">🛒 Buy New</div>
-      <ul class="market-list new">
-        <li>Gas stove & canisters</li>
-        <li>LED lanterns & head torches</li>
-        <li>BBQ + charcoal</li>
-        <li>Sleeping bags</li>
-        <li>Tent pegs & mallet</li>
-        <li>Extension lead & power banks</li>
-        <li>First aid kit</li>
-      </ul>
-    </div>
-  </div>
-</div>
-
-<hr class="rule"/>
-
-<!-- PACK LIST -->
-<div class="section" id="pack">
-  <div class="s-head reveal">
     <div class="s-eye">Don't forget a thing</div>
-    <h2 class="s-title">Complete <em>pack list</em></h2>
-    <p class="s-desc">Everything per person, everything for the group — organised by category. Screenshot this before you pack.</p>
+    <h2 class="s-title">What to <em>bring</em></h2>
+    <p class="s-desc">It's a cottage not a campsite — but Cornwall will still test you. Pack smart and you'll be sorted all weekend.</p>
   </div>
 
   <div class="pack-grid">
     <div class="pack-card reveal d1">
-      <div class="pack-card-title">🛏️ Sleeping</div>
+      <div class="pack-card-title">🛏️ Bedroom Essentials</div>
       <ul class="pack-list">
-        <li class="crit">Sleeping bag — CRITICAL, nights are cold</li>
-        <li class="warn">Pillow or pillow case stuffed with clothes</li>
-        <li>Airbed (group kit)</li>
-        <li>Small blanket as extra layer</li>
-        <li>Eye mask & ear plugs (optional)</li>
+        <li>Pillow (cottages sometimes have limited spares)</li>
+        <li>Extra blanket for cold nights</li>
+        <li>Eye mask & ear plugs (10 people = noise)</li>
+        <li>Slippers or flip flops for inside</li>
       </ul>
     </div>
     <div class="pack-card reveal d2">
@@ -1289,67 +1286,63 @@ footer::before{
         <li class="crit">Waterproof jacket — non-negotiable in Cornwall</li>
         <li>2–3 swimwear sets</li>
         <li>Warm fleece or hoodie for evenings</li>
-        <li>3 changes of clothes</li>
+        <li>3–4 changes of clothes</li>
         <li>Comfortable walking shoes</li>
-        <li>Flip flops for site & beach</li>
-        <li>Warm socks for night</li>
+        <li>Flip flops for beach</li>
+        <li>Warm socks for cottage evenings</li>
       </ul>
     </div>
     <div class="pack-card reveal d3">
       <div class="pack-card-title">🔌 Tech & Power</div>
       <ul class="pack-list">
-        <li class="crit">Extension lead (for electric pitch)</li>
         <li class="crit">Power bank (fully charged)</li>
         <li>Phone charger cable</li>
         <li>Portable speaker</li>
-        <li>Camera or phone waterproof case</li>
-        <li>Head torch with batteries</li>
+        <li>Camera or waterproof phone case</li>
+        <li>Headphones for the drive</li>
       </ul>
     </div>
     <div class="pack-card reveal d4">
       <div class="pack-card-title">🧴 Toiletries</div>
       <ul class="pack-list">
-        <li class="crit">Toilet roll — campsites run out</li>
         <li>Toothbrush & paste</li>
         <li>Shower gel, shampoo</li>
-        <li>SPF 50 sunscreen</li>
-        <li>Insect repellent</li>
-        <li>Small towel (quick-dry best)</li>
-        <li>Deodorant</li>
+        <li class="warn">SPF 50 sunscreen — Cornwall sun is deceptive</li>
+        <li>Insect repellent (Gweek is rural)</li>
+        <li>Towels (check if cottage provides)</li>
+        <li>Deodorant & personal items</li>
       </ul>
     </div>
     <div class="pack-card reveal d1">
-      <div class="pack-card-title">🍽️ Food & Cooking</div>
+      <div class="pack-card-title">🍽️ Food & Drinks</div>
       <ul class="pack-list">
-        <li>Plates, bowls, mugs (lightweight)</li>
-        <li>Cutlery set</li>
-        <li>Bottle opener & corkscrew</li>
-        <li>Tea bags, coffee, sugar</li>
-        <li>Snacks for the drive</li>
-        <li>BBQ food for Friday evening</li>
-        <li>Washing-up liquid & sponge</li>
+        <li>Snacks for the drive down Friday</li>
+        <li>Breakfast supplies for Saturday & Sunday</li>
+        <li>Drinks for the cottage evenings</li>
+        <li>Contribution to group meals</li>
+        <li class="warn">Coordinate meals to avoid over-buying</li>
       </ul>
     </div>
     <div class="pack-card reveal d2">
       <div class="pack-card-title">🏥 Health & Safety</div>
       <ul class="pack-list">
-        <li class="crit">First aid kit (plasters, antiseptic, paracetamol)</li>
-        <li class="warn">Any personal medication — easy to forget</li>
+        <li class="crit">Personal medication — don't forget this</li>
+        <li>Paracetamol & ibuprofen</li>
         <li>Antihistamine tablets</li>
         <li>After-sun lotion</li>
         <li>Hand sanitiser</li>
-        <li>Face masks (optional)</li>
+        <li>Small first aid kit</li>
       </ul>
     </div>
     <div class="pack-card reveal d3">
       <div class="pack-card-title">📋 Documents & Money</div>
       <ul class="pack-list">
-        <li class="crit">Campsite booking confirmation (screenshot)</li>
-        <li class="crit">Tintagel tickets if pre-booked</li>
+        <li class="crit">Cottage booking confirmation screenshot</li>
         <li>Driving licence (if driving)</li>
-        <li>Cash for parking, market stalls</li>
+        <li>Cash for parking & beach cafes</li>
         <li>Bank card & backup card</li>
-        <li>Car insurance docs & emergency number</li>
+        <li>Car insurance details & breakdown number</li>
+        <li>Tintagel/Seal Sanctuary tickets if booked</li>
       </ul>
     </div>
     <div class="pack-card reveal d4">
@@ -1357,32 +1350,32 @@ footer::before{
       <ul class="pack-list">
         <li class="crit">Offline Google Maps downloaded</li>
         <li>Car phone mount</li>
-        <li>Spare bags & carrier bags</li>
-        <li>Bin bag for car litter</li>
-        <li>Car snack box</li>
         <li>Change for parking meters</li>
+        <li>Bin bags for car litter</li>
+        <li>Snack box for the journey</li>
+        <li>Sat-nav postcode: TR12 6UJ</li>
       </ul>
     </div>
   </div>
 
-  <!-- Things people forget box -->
+  <!-- Things people forget -->
   <div class="forget-box reveal">
-    <div class="forget-title">⚠️ Classic Things People Forget</div>
+    <div class="forget-title">⚠️ Classic Things People Forget on Cottage Trips</div>
     <div class="forget-grid">
-      <div class="forget-item">Sleeping bags</div>
-      <div class="forget-item">Extension lead</div>
-      <div class="forget-item">Toilet roll</div>
-      <div class="forget-item">Pillows</div>
-      <div class="forget-item">Bin bags</div>
-      <div class="forget-item">Bottle opener</div>
-      <div class="forget-item">Can opener</div>
+      <div class="forget-item">Extra towels</div>
+      <div class="forget-item">Phone charger</div>
       <div class="forget-item">Sunscreen</div>
       <div class="forget-item">Waterproof jacket</div>
-      <div class="forget-item">First aid kit</div>
-      <div class="forget-item">Tent pegs (spare)</div>
-      <div class="forget-item">Phone charger</div>
-      <div class="forget-item">Cash for parking</div>
       <div class="forget-item">Personal medication</div>
+      <div class="forget-item">Cash for parking</div>
+      <div class="forget-item">Bottle & can opener</div>
+      <div class="forget-item">Comfortable shoes</div>
+      <div class="forget-item">Power bank</div>
+      <div class="forget-item">Cottage confirmation</div>
+      <div class="forget-item">Breakfast food</div>
+      <div class="forget-item">After-sun</div>
+      <div class="forget-item">Warm layer for evenings</div>
+      <div class="forget-item">Camera</div>
     </div>
   </div>
 </div>
@@ -1394,7 +1387,7 @@ footer::before{
   <div class="s-head reveal">
     <div class="s-eye">Safe & sorted</div>
     <h2 class="s-title">Safety & <em class="sand">essentials</em></h2>
-    <p class="s-desc">Ten people, first-time camping, Bank Holiday weekend. Keep everyone safe so the memories stay good ones.</p>
+    <p class="s-desc">Ten people, Bank Holiday weekend in Cornwall. Keep everyone safe so the memories stay good ones.</p>
   </div>
 
   <div class="safety-grid">
@@ -1403,47 +1396,47 @@ footer::before{
       <div class="safety-title">Beach & Water Safety</div>
       <ul class="safety-list">
         <li>Always swim between the red and yellow RNLI flags</li>
-        <li>Never swim at a beach without lifeguard cover</li>
+        <li>Never swim at an unguarded beach alone</li>
         <li>Rip currents exist at Fistral — if caught, swim parallel to shore</li>
-        <li>Check tide times before beach walks in coves</li>
-        <li>Keep children in sight at all times</li>
+        <li>Check tide times before visiting Kynance Cove</li>
         <li>Rough sea = no swimming, no exceptions</li>
+        <li>Buddy system — never swim without someone watching</li>
       </ul>
     </div>
     <div class="safety-card reveal d2">
-      <div class="safety-icon">🏕️</div>
-      <div class="safety-title">Campsite Safety</div>
+      <div class="safety-icon">🏡</div>
+      <div class="safety-title">Cottage Responsibility</div>
       <ul class="safety-list">
-        <li>Keep all valuables locked in cars overnight</li>
-        <li>Never leave gas stove unattended when lit</li>
-        <li>Never use gas stove inside the tent — carbon monoxide risk</li>
-        <li>Follow campsite rules on noise after 22:00</li>
-        <li>Know where the site first-aid point is on arrival</li>
-        <li>Don't block access routes with gear</li>
+        <li>Treat it as you'd treat your own home</li>
+        <li>No smoking inside the cottage</li>
+        <li>Keep noise down after 22:00 — rural area</li>
+        <li>Secure windows and lock up when everyone is out</li>
+        <li>Report any damage immediately — don't hide it</li>
+        <li>Leave it clean — checkout inspection will happen</li>
       </ul>
     </div>
     <div class="safety-card reveal d3">
       <div class="safety-icon">🚗</div>
       <div class="safety-title">Driving Safety</div>
       <ul class="safety-list">
-        <li>Share live location (WhatsApp / Google Maps) for whole journey</li>
-        <li>Keep 30-minute stops every 2–2.5 hours</li>
+        <li>Share live location (WhatsApp) for the full journey</li>
+        <li>Stop every 2–2.5 hours — driver fatigue is real</li>
         <li>Driver swap if anyone feels tired — no pride, just do it</li>
-        <li>Bank Holiday M5/M6 is busy — leave at 06:00 sharp</li>
+        <li>Bonallack Lane is narrow — slow right down</li>
         <li>Both cars keep each other in sight where possible</li>
-        <li>Agree a meeting point if cars get separated</li>
+        <li>No phones while driving — ever</li>
       </ul>
     </div>
     <div class="safety-card reveal d4">
       <div class="safety-icon">🌤️</div>
       <div class="safety-title">Weather</div>
       <ul class="safety-list">
-        <li>Check the Met Office forecast the night before each day</li>
-        <li>Cornwall Bank Holiday: 15–21°C, chance of showers any day</li>
+        <li>Check Met Office forecast the night before each day</li>
+        <li>August Cornwall: 16–22°C, showers possible any day</li>
         <li>Bring waterproofs even on sunny-forecast days</li>
-        <li>Clifftop walks (Land's End, Minack) are very exposed to wind</li>
-        <li>UV index can be high in August — sunscreen every day</li>
-        <li>Nights in tents: 10–14°C — sleeping bag is not optional</li>
+        <li>Clifftop walks (Land's End, Minack) are very exposed</li>
+        <li>UV can be high in August — sunscreen daily</li>
+        <li>Lizard Peninsula cliffs: stay back from edges</li>
       </ul>
     </div>
     <div class="safety-card reveal d1">
@@ -1452,7 +1445,7 @@ footer::before{
       <ul class="safety-list">
         <li>Emergency services: 999</li>
         <li>Coastguard: 999 (ask for Coastguard)</li>
-           <li>RNLI water emergency: 999</li>
+        <li>RNLI water emergency: 999</li>
         <li>NHS non-emergency: 111</li>
         <li>Cornwall Police: 101</li>
         <li>Breakdown: RAC 0333 2000 999 · AA 0800 887 766</li>
@@ -1463,11 +1456,11 @@ footer::before{
       <div class="safety-title">Health Tips</div>
       <ul class="safety-list">
         <li>Carry paracetamol, ibuprofen, antihistamines</li>
-        <li>Keep drinking water on you at all times</li>
-        <li>Campsite tap water is safe to drink</li>
-        <li>After-sun lotion for tired skin in the evenings</li>
-        <li>Insect repellent for evenings near grass and trees</li>
-        <li>Any allergies — tell the group before you go</li>
+        <li>Stay hydrated — easy to forget on beach days</li>
+        <li>After-sun lotion for the evenings</li>
+        <li>Insect repellent at the cottage — rural Cornwall</li>
+        <li>Any allergies or medical needs — tell the group now</li>
+        <li>Nearest A&E: Royal Cornwall Hospital, Truro (30 min)</li>
       </ul>
     </div>
   </div>
@@ -1478,12 +1471,12 @@ footer::before{
 <!-- FOOTER -->
 <footer>
   <div class="footer-big">See you<br><em>down there</em></div>
-  <p class="footer-sub">Three nights under canvas, the Atlantic on the doorstep, and ten people making memories. Cornwall is waiting.</p>
+  <p class="footer-sub">One cottage, ten people, the Lizard Peninsula at your doorstep and three nights of proper memories. Cornwall is ready for you.</p>
   <a href="tel:07776937836" class="footer-contact">
     📞 Sai Anandapu &nbsp;·&nbsp; 07776937836
   </a>
   <div class="footer-bot">
-    <p>If you need anything, call Sai: 07776937836 &nbsp;·&nbsp; Designed by Sai Anandapu &nbsp;·&nbsp; Cornwall Bank Holiday 2025</p>
+    <p>If you need anything, call Sai: 07776937836 &nbsp;·&nbsp; Designed by Sai Anandapu &nbsp;·&nbsp; Cornwall Bank Holiday 2026</p>
   </div>
 </footer>
 
